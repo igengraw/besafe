@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { createReport } from './api/reports'
 import PickerMap from './PickerMap'
+import TurnstileWidget from './TurnstileWidget'
 import { label } from './labels'
 import { CATEGORIES, WHO, CONTEXTS, MOTIVATIONS, TIMES } from './options'
 
@@ -23,12 +24,14 @@ export default function ReportForm() {
   const [values, setValues] = useState(empty)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [error, setError] = useState('')
+  const [captchaToken, setCaptchaToken] = useState(null)
+  const [captchaKey, setCaptchaKey] = useState(0) // changing it restarts the captcha
 
   const set = (name) => (e) => setValues({ ...values, [name]: e.target.value })
 
   async function handleSubmit(e) {
     e.preventDefault()
-    if (!position || !values.category) return
+    if (!position || !values.category || !captchaToken) return
     setStatus('sending')
 
     try {
@@ -43,16 +46,20 @@ export default function ReportForm() {
         incident_date: values.incident_date,
         description: values.description.trim() || null,
         lang: 'en',
-      })
+      }, captchaToken)
       setStatus('sent')
     } catch (err) {
       setError(err.message)
       setStatus('error')
+      // A captcha token works only once, so start a new check
+      setCaptchaToken(null)
+      setCaptchaKey((k) => k + 1)
     }
   }
 
   function reset() {
     setPosition(null)
+    setCaptchaToken(null)
     setValues({ ...empty, incident_date: today() })
     setStatus('idle')
   }
@@ -90,10 +97,12 @@ export default function ReportForm() {
         <textarea rows="4" maxLength="1000" value={values.description} onChange={set('description')} placeholder="Do not include names or phone numbers." />
       </label>
 
+      <TurnstileWidget key={captchaKey} onToken={setCaptchaToken} />
+
       <p className="hint">This platform does not replace contacting the police or support services.</p>
 
       {status === 'error' && <p className="error">Could not send: {error}</p>}
-      <button type="submit" disabled={!position || !values.category || status === 'sending'}>
+      <button type="submit" disabled={!position || !values.category || !captchaToken || status === 'sending'}>
         {status === 'sending' ? 'Sending...' : 'Send report'}
       </button>
     </form>

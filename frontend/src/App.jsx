@@ -11,6 +11,9 @@ import AboutPage from './pages/AboutPage'
 import HowItWorksPage from './pages/HowItWorksPage'
 import DangerPage from './pages/DangerPage'
 import StatsPage from './pages/StatsPage'
+import ModeratorLogin from './pages/ModeratorLogin'
+import ModeratorRegister from './pages/ModeratorRegister'
+import ModeratorDashboard from './pages/ModeratorDashboard'
 
 export default function App() {
   const { path, params } = useRoute()
@@ -35,6 +38,12 @@ export default function App() {
         return <HowItWorksPage />
       case '/stats':
         return <StatsPage />
+      case '/moderator/login':
+        return <ModeratorLogin />
+      case '/moderator/register':
+        return <ModeratorRegister />
+      case '/moderator/dashboard':
+        return <ModeratorDashboard />
       default:
         return <HomePage />
     }

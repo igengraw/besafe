@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createReport } from '../api/reports'
 import { AREAS, DISTRICTS, areaById } from '../data/districts'
 import { CATEGORY_OPTIONS, WHO_OPTIONS, TIME_OPTIONS, DAY_OPTIONS } from '../options'
+import TurnstileWidget from '../TurnstileWidget'
 
 const DRAFT_KEY = 'besafe:report-draft'
 
@@ -75,6 +76,8 @@ export default function ReportPage({ initialArea }) {
   const [status, setStatus] = useState('wizard') // wizard | sending | success | error
   const [error, setError] = useState('')
   const [phoneWarning, setPhoneWarning] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState(null)
+  const [captchaKey, setCaptchaKey] = useState(0)
 
   useEffect(() => {
     if (status === 'wizard') saveDraft({ step, values })
@@ -107,9 +110,14 @@ export default function ReportPage({ initialArea }) {
   }
 
   function back() {
-    setStep((current) => Math.max(current - 1, 0))
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  if (step === STEPS.length - 1) {
+    setCaptchaToken(null)
+    setCaptchaKey((current) => current + 1)
   }
+
+  setStep((current) => Math.max(current - 1, 0))
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 
   function fixDescription() {
     const cleaned = values.description
@@ -131,39 +139,46 @@ export default function ReportPage({ initialArea }) {
     setError('')
     setPhoneWarning(false)
     setStatus('wizard')
+    setCaptchaToken(null)
+    setCaptchaKey((current) => current + 1)
   }
 
-  async function submit() {
-    if (!area || !values.category) return
-    setStatus('sending')
-    setError('')
+async function submit() {
+  if (!area || !values.category || !captchaToken) return
+
+  setStatus('sending')
+  setError('')
+
+  try {
+    await createReport({
+      lat: area.center[0],
+      lng: area.center[1],
+      category: values.category,
+      who: who?.value ?? null,
+      context: null,
+      motivation: null,
+      time_of_day: values.time_of_day || null,
+      incident_date: incidentDate || todayISO(),
+      description: values.description.trim() || null,
+      lang: 'en',
+    }, captchaToken)
 
     try {
-      await createReport({
-        lat: area.center[0],
-        lng: area.center[1],
-        category: values.category,
-        who: who?.value ?? null,
-        context: null,
-        motivation: null,
-        time_of_day: values.time_of_day || null,
-        incident_date: incidentDate || todayISO(),
-        description: values.description.trim() || null,
-        lang: 'en',
-      })
-      try {
-        localStorage.removeItem(DRAFT_KEY)
-      } catch {
-        // ignore
-      }
-      setStatus('success')
-      window.scrollTo({ top: 0 })
-    } catch (err) {
-      setStatus('error')
-      setError(err.message)
-      window.scrollTo({ top: 0 })
+      localStorage.removeItem(DRAFT_KEY)
+    } catch {
+      // ignore
     }
+
+    setStatus('success')
+    window.scrollTo({ top: 0 })
+  } catch (err) {
+    setCaptchaToken(null)
+    setCaptchaKey((current) => current + 1)
+    setStatus('error')
+    setError(err.message)
+    window.scrollTo({ top: 0 })
   }
+}
 
   if (status === 'success') return <SuccessView onReset={reset} />
 
@@ -462,6 +477,16 @@ export default function ReportPage({ initialArea }) {
                   for identifying details, then it appears on the map. You can close this tab
                   after sending; nothing is sent twice.
                 </p>
+                <div style={{ marginTop: 28 }}>
+                  <p className="field-label">Security verification</p>
+                  <p className="map-note">
+                    Please complete the security check before sending your report.
+                  </p>
+                  <TurnstileWidget
+                    key={captchaKey}
+                    onToken={setCaptchaToken}
+                  />
+                </div>
               </div>
             </>
           )}
@@ -489,7 +514,7 @@ export default function ReportPage({ initialArea }) {
                 type="button"
                 className="btn btn-primary"
                 onClick={submit}
-                disabled={status === 'sending'}
+                disabled={status === 'sending' || !captchaToken}
               >
                 {status === 'sending' ? 'Sending…' : 'Send report'}
               </button>

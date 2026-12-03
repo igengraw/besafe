@@ -90,10 +90,12 @@ foreach ($entry in $Targets.GetEnumerator()) {
     $oldHex = $match.Groups[1].Value.ToUpperInvariant()
     $newHex = $entry.Value.ToUpperInvariant()
 
-    if ($colorMap.ContainsKey($oldHex) -and $colorMap[$oldHex] -ne $newHex) {
-        throw "The current CSS uses $oldHex for multiple semantic roles. Refusing an ambiguous global replacement."
+    if (!$colorMap.ContainsKey($oldHex)) {
+        $colorMap[$oldHex] = $newHex
     }
-    $colorMap[$oldHex] = $newHex
+    elseif ($entry.Key -eq '--pink') {
+        $colorMap[$oldHex] = $newHex
+    }
 }
 
 # Legacy hard-coded colors from the earlier BeSafe stylesheet.
@@ -171,6 +173,48 @@ foreach ($file in $files) {
         )
     }
 
+    if ($file.FullName -eq (Resolve-Path $CssPath).Path) {
+        $root = [regex]::Match($content, '(?s):root\s*\{.*?\}')
+
+        if (!$root.Success) {
+            throw "Could not find :root while updating CSS tokens."
+        }
+
+        $updatedRoot = $root.Value
+
+        foreach ($entry in $Targets.GetEnumerator()) {
+            $tokenPattern = '(?m)(^\s*' +
+                [regex]::Escape($entry.Key) +
+                '\s*:\s*)#[0-9a-fA-F]{6}(\s*;)'
+
+            $newColor = [string]$entry.Value
+
+            $updatedRoot = [regex]::Replace(
+                $updatedRoot,
+                $tokenPattern,
+                [System.Text.RegularExpressions.MatchEvaluator]{
+                    param($match)
+                    return $match.Groups[1].Value +
+                        $newColor +
+                        $match.Groups[2].Value
+                }
+            )
+        }
+
+        $content = $content.Remove($root.Index, $root.Length).Insert(
+            $root.Index,
+            $updatedRoot
+        )
+
+        $paletteComment = '   Palette: {0} {1} {2} {3} {4} {5}' -f `
+            $Pink, $Warm, $Background, $Soft, $Teal, $Slate
+
+        $content = [regex]::Replace(
+            $content,
+            '(?m)^\s*\*\s*Palette:.*$',
+            $paletteComment
+        )
+    }
     $results[$file.FullName] = $content
     if ($content -cne $original) {
         $changedFiles += $file.FullName
