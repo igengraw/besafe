@@ -1,0 +1,8 @@
+.\scripts\Set-BeSafePalette.ps1 `
+  -Background "#FFF8EF" `
+  -Soft "#F6EBDD" `
+  -Warm "#E8D8C4" `
+  -Teal "#B7C3AA" `
+  -Pink "#E7AE86" `
+  -Slate "#4D5145" `
+  -Apply

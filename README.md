@@ -19,22 +19,41 @@ Course project: General Project, 4th year.
 
 ## Project structure
 
+Backend and frontend are separate parts of the repository.
+
 ```
 besafe/
-  database/        SQL files for Supabase
-    01_schema.sql  table, trigger, security policies
-    02_seed.sql    fictional test data
-  frontend/        React app
+  supabase/                 BACKEND (database and server code)
+    migrations/             table, trigger, security policies
+    functions/              Edge Functions (submit-report: captcha check)
+    seed.sql                fictional test data
+  frontend/                 FRONTEND (React interface only)
     src/
+      api/                  the only place that talks to the backend
+      ...                   components, map, form, styles
+    .env.example            public keys template
+  docs/
+    api-contract.md         what the frontend can call
   README.md
 ```
+
+### Who owns what
+
+| Area | Folder | Owner |
+|---|---|---|
+| Database, security rules, Edge Functions | `supabase/` | Backend |
+| Interface, map, form, translations | `frontend/` | Frontend |
+| Contract between the two | `docs/api-contract.md` | Both agree before changing it |
+
+Rules: the frontend imports Supabase only inside `frontend/src/api/`. Secret keys
+(service role, captcha secret) exist only in Supabase secrets (and `supabase/functions/.env` for local runs) and never in `frontend/`.
 
 ## Getting started
 
 ### 1. Database
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open SQL Editor and run `database/01_schema.sql`, then `database/02_seed.sql`.
+2. Open SQL Editor and run `supabase/migrations/20260101000000_init_reports.sql`, then `supabase/seed.sql`.
 3. Copy the Project URL and the publishable (anon) key from the project's API settings.
 
 ### 2. Frontend
