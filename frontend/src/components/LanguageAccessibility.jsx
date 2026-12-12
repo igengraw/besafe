@@ -208,6 +208,229 @@ const RU = {
   'Sending…':'Отправка…',
   'No data yet':'Пока нет данных',
   'No reports yet':'Пока нет сообщений',
+  'Filters':'Фильтры',
+  'Filters active':'Фильтры включены',
+  'Close filters':'Закрыть фильтры',
+  'Period':'Период',
+  'Heatmap':'Тепловая карта',
+  'Reset filters':'Сбросить фильтры',
+  'Show results':'Показать результаты',
+  'Details':'Подробнее',
+  'Less':'Свернуть',
+  'reports':'сообщений',
+  'peak':'пик',
+  'no peak time':'нет пикового времени',
+  'last':'за последние',
+  'Report in this area':'Сообщить об этом районе',
+  'No reports match these filters':'По этим фильтрам сообщений нет',
+  'Try a wider period or another area.':'Попробуйте выбрать больший период или другой район.',
+  'Morning':'Утро',
+  'Day':'День',
+  'Evening':'Вечер',
+  'Night':'Ночь',
+  'Incident type':'Тип происшествия',
+  'Time of day':'Время суток',
+  'Map filters':'Фильтры карты',
+
+  'Pick a district and a few categories. No exact address, no description of a person.':'Выберите район и несколько категорий. Не указывайте точный адрес или описание человека.',
+  'Trained moderators remove identifying details before anything is published.':'Обученные модераторы удаляют личные данные перед публикацией.',
+  'Reports become area summaries on the map, helping students plan and organisations act.':'Сообщения формируют сводки по районам на карте, помогая студентам планировать маршруты, а организациям — принимать меры.',
+  'ALMATY':'АЛМАТЫ',
+  'KAZAKHSTAN':'КАЗАХСТАН',
+  'BE SAFE. BE HEARD.':'БУДЬТЕ В БЕЗОПАСНОСТИ. ВАС УСЛЫШАТ.',
+  'Explore statistics':'Посмотреть статистику',
+
+  'Besafe does not replace the police or support services. If you are in danger, call 102 or 112.':'BeSafe не заменяет полицию или службы поддержки. Если вы в опасности, позвоните по номеру 102 или 112.',
+
+
+  // Full-site page, form, statistics and moderator translations.
+  'Thank you':'Спасибо',
+  'Your report was sent anonymously. It will appear on the map after moderation.':'Ваше сообщение отправлено анонимно. Оно появится на карте после модерации.',
+  'Send another report':'Отправить ещё одно сообщение',
+  '1. Mark the location':'1. Отметьте место',
+  'Click the map to place the pin, then drag it to the exact spot. The position is randomly shifted before saving to protect your privacy.':'Нажмите на карту, чтобы поставить метку, затем переместите её. Перед сохранением положение случайно смещается для защиты вашей конфиденциальности.',
+  '2. Choose a category':'2. Выберите категорию',
+  '3. Optional details':'3. Дополнительные сведения (необязательно)',
+  'Who?':'Кто?',
+  'Perceived motivation':'Предполагаемый мотив',
+  'Date':'Дата',
+  'Short description':'Краткое описание',
+  'This platform does not replace contacting the police or support services.':'Эта платформа не заменяет обращение в полицию или службы поддержки.',
+  'Counts use approved reports only. Locations are approximate: the map position is shifted by 100-300 m before saving, and no personal data is stored.':'Учитываются только одобренные сообщения. Местоположение указано приблизительно: перед сохранением метка смещается на 100–300 м. Личные данные не сохраняются.',
+  'Loading...':'Загрузка…',
+  'Temporary: counts are computed in the browser because the step 6 migration is not applied to the database yet.':'Временно: статистика рассчитывается в браузере, поскольку миграция шага 6 ещё не применена к базе данных.',
+  'No approved reports in this period.':'За этот период нет одобренных сообщений.',
+  'Date range':'Период дат',
+  'Respect':'Уважение',
+  'Responsibility':'Ответственность',
+  'BeSafe is not an emergency service. Do not wait for a report to be reviewed if you need immediate help.':'BeSafe не является экстренной службой. Если помощь нужна немедленно, не ждите проверки сообщения.',
+  'EMERGENCY':'ЭКСТРЕННАЯ ПОМОЩЬ',
+  'When someone\'s safety is at immediate risk, contact emergency services rather than waiting for a response from BeSafe.':'Если чья-либо безопасность находится под непосредственной угрозой, обратитесь в экстренные службы, не дожидаясь ответа BeSafe.',
+  'POLICE':'ПОЛИЦИЯ',
+  'Read safety information':'Прочитать информацию о безопасности',
+  'peak time':'пиковое время',
+  'Try a wider period or another area. Fewer reports can also mean fewer people have used Besafe so far.':'Выберите более длительный период или другой район. Небольшое число сообщений также может означать, что пока BeSafe воспользовалось мало людей.',
+  'Clear filters':'Сбросить фильтры',
+  'Incident date':'Дата происшествия',
+  'Person involved':'Участник происшествия',
+  'Rejection reason':'Причина отклонения',
+  'Loading moderator dashboard...':'Загрузка панели модератора…',
+  'Access denied':'Доступ запрещён',
+  'Your account does not have moderator permissions.':'У вашей учётной записи нет прав модератора.',
+  'Back to login':'Вернуться ко входу',
+  'BeSafe · Moderator Portal':'BeSafe · Кабинет модератора',
+  'Moderation Dashboard':'Панель модерации',
+  'Review anonymous reports before publication.':'Проверяйте анонимные сообщения перед публикацией.',
+  'Sign out':'Выйти',
+  'Administrator tools':'Инструменты администратора',
+  'Moderator invitations':'Приглашения модераторов',
+  'Create a one-time invitation for a new moderator. Each invitation expires after 24 hours.':'Создайте одноразовое приглашение для нового модератора. Срок действия каждого приглашения — 24 часа.',
+  'One-time invitation code':'Одноразовый код приглашения',
+  'Copy invitation code':'Скопировать код приглашения',
+  'Copy and share this code securely. It will not be shown again after leaving this page.':'Скопируйте и безопасно передайте этот код. После ухода со страницы он больше не будет показан.',
+  'Moderation history':'История модерации',
+  'All caught up!':'На данный момент всё проверено!',
+  'There are no reports waiting for moderation.':'Нет сообщений, ожидающих модерации.',
+  'Recent decisions':'Последние решения',
+  'No moderation decisions have been recorded yet.':'Решения модерации пока не зарегистрированы.',
+  'Welcome back':'С возвращением',
+  'Sign in to review and moderate submitted reports.':'Войдите, чтобы проверять отправленные сообщения.',
+  'Email address':'Электронная почта',
+  'Password':'Пароль',
+  'Invitation code (for new moderators)':'Код приглашения (для новых модераторов)',
+  'Register with an invitation':'Зарегистрироваться по приглашению',
+  'Back to BeSafe':'Вернуться в BeSafe',
+  'Register to join the BeSafe moderation team.':'Зарегистрируйтесь, чтобы присоединиться к команде модераторов BeSafe.',
+  'Confirm password':'Подтвердите пароль',
+  'Invitation code':'Код приглашения',
+  'A valid invitation is required for moderator access. The initial administrator is promoted separately.':'Для доступа модератора требуется действительное приглашение. Первый администратор назначается отдельно.',
+  'Where did it happen?':'Где это произошло?',
+  'The saved point is moved by 100–300 metres inside the district, so it can never be traced back to you.':'Сохранённая точка смещается на 100–300 метров в пределах района, поэтому её нельзя связать с вашим точным местоположением.',
+  'What happened?':'Что произошло?',
+  'Pick the closest match. There is no wrong answer, and you can add detail later.':'Выберите наиболее подходящий вариант. Здесь нет неправильных ответов — подробности можно добавить позже.',
+  'One report per situation is enough. If it happened more than once, describe the most recent time.':'Для одной ситуации достаточно одного сообщения. Если это происходило несколько раз, опишите последний случай.',
+  'When did it happen?':'Когда это произошло?',
+  'A rough time is enough. We only store the date and a part of the day, never a timestamp.':'Достаточно примерного времени. Мы сохраняем только дату и часть суток, но не точное время.',
+  'Part of the day':'Время суток',
+  'Who was involved?':'Кто был вовлечён?',
+  'This helps see patterns. Choose “Prefer not to say” if you would rather skip it.':'Это помогает выявлять закономерности. Выберите «Не хочу указывать», если предпочитаете пропустить вопрос.',
+  'Anything else?':'Что-нибудь ещё?',
+  'Optional. Describe what happened in your own words. Please leave out names, phone numbers and addresses.':'Необязательно. Опишите произошедшее своими словами. Не указывайте имена, номера телефонов и адреса.',
+  'Short description (optional)':'Краткое описание (необязательно)',
+  'It looks like a phone number. Numbers are visible to moderators and can identify someone.':'Похоже, здесь указан номер телефона. Номера видны модераторам и могут раскрыть личность.',
+  'Fix it':'Исправить',
+  'On send, the report becomes':'После отправки сообщение получает статус',
+  'pending':'на проверке',
+  '. Moderators check it for identifying details, then it appears on the map. You can close this tab after sending; nothing is sent twice.':'. Модераторы проверяют его и удаляют личные данные, после чего информация появляется на карте. После отправки вкладку можно закрыть — повторной отправки не будет.',
+  'Security verification':'Проверка безопасности',
+  'Please complete the security check before sending your report.':'Пройдите проверку безопасности перед отправкой сообщения.',
+  'Back':'Назад',
+  'Continue':'Продолжить',
+  'No account, no IP logging. A draft is kept only in this browser.':'Без аккаунта и записи IP-адреса. Черновик хранится только в этом браузере.',
+  'Your report is anonymous':'Ваше сообщение анонимно',
+  'No name or account':'Без имени и аккаунта',
+  'No exact location':'Без точного местоположения',
+  'No device or IP address':'Без данных устройства и IP-адреса',
+  'Moderated before publishing':'Проверяется перед публикацией',
+  'Besafe is not an emergency service. Call':'BeSafe не является экстренной службой. Позвоните по номеру',
+  'Report received':'Сообщение получено',
+  'Thank you for telling us.':'Спасибо, что рассказали нам.',
+  'Your report was sent without your name. Moderators will review it and remove anything identifying before it becomes an area summary on the map.':'Ваше сообщение отправлено без указания имени. Модераторы проверят его и удалят личные данные, прежде чем оно станет частью сводки района на карте.',
+  'See the map':'Посмотреть карту',
+  'Back to home':'На главную',
+  'Sent':'Отправлено',
+  'Just now. Stored as pending.':'Только что. Сохранено и ожидает проверки.',
+  'Moderation':'Модерация',
+  'Usually within a few days. Identifying details are removed.':'Обычно в течение нескольких дней. Личные данные удаляются.',
+  'On the map':'На карте',
+  'Only the district, category, part of day and date are shown.':'Отображаются только район, категория, время суток и дата.',
+  'Need support now?':'Нужна помощь сейчас?',
+  'Find helplines, centres and legal aid in Almaty →':'Найти телефоны доверия, центры поддержки и юридическую помощь в Алматы →',
+  'Start a new report':'Отправить новое сообщение',
+  'First report date':'Дата первого сообщения',
+  'Statistics are currently calculated in the browser because the database statistics function is not available.':'Сейчас статистика рассчитывается в браузере, поскольку функция статистики базы данных недоступна.',
+  'Approved reports':'Одобренные сообщения',
+  'Loading statistics...':'Загрузка статистики…',
+  'BE SAFE ALMATY':'BE SAFE ALMATY',
+  'Explore statistics':'Посмотреть статистику',
+  'Quick exit':'Быстрый выход',
+  'Accessibility':'Специальные возможности',
+  'Accessibility settings':'Настройки специальных возможностей',
+  'Text size':'Размер текста',
+  'High contrast':'Высокая контрастность',
+  'Reduced motion':'Уменьшить анимацию',
+  'Dyslexia-friendly font':'Шрифт для удобного чтения',
+  'Reset':'Сбросить',
+  'Close':'Закрыть',
+  'Skip to content':'Перейти к содержимому',
+  'About':'О проекте',
+  'How it works':'Как это работает',
+  'Get help':'Получить помощь',
+  'Statistics':'Статистика',
+  'Report an incident':'Сообщить о происшествии',
+  'Explore the map':'Открыть карту',
+  'No account':'Без аккаунта',
+  'No IP logging':'Без записи IP-адреса',
+  'Published reports':'Опубликованные сообщения',
+  'In the last 30 days':'За последние 30 дней',
+  'Most reported category':'Самая частая категория',
+  'Almaty · Student safety':'Алматы · Безопасность студентов',
+  'Say it safely.':'Расскажите безопасно.',
+  'See it clearly.':'Увидьте общую картину.',
+  'An anonymous way to report harassment and see which areas of Almaty students feel unsafe. No name, no account, no tracking.':'Анонимный способ сообщить о домогательствах и увидеть, в каких районах Алматы студенты чувствуют себя небезопасно. Без имени, аккаунта и отслеживания.',
+  'Loading':'Загрузка',
+  'No':'Нет',
+  'Yes':'Да',
+  'Cancel':'Отмена',
+  'Save':'Сохранить',
+  'Copy':'Копировать',
+  'Copied':'Скопировано',
+  'Submit':'Отправить',
+  'Optional':'Необязательно',
+  'Required':'Обязательно',
+  'Select...':'Выберите…',
+  'Choose...':'Выберите…',
+  'No results':'Нет результатов',
+  'Error':'Ошибка',
+  'Success':'Успешно',
+  'Something went wrong. Please try again.':'Что-то пошло не так. Попробуйте ещё раз.',
+  'Network error. Please try again.':'Ошибка сети. Попробуйте ещё раз.',
+  'Please check the required fields.':'Проверьте обязательные поля.',
+
+  // Navigation labels, placeholders and dynamic moderation labels.
+  'Main':'Главная навигация',
+  'Secondary':'Дополнительная навигация',
+  'Besafe home':'На главную BeSafe',
+  'Besafe shield':'Логотип BeSafe',
+  'Language':'Язык',
+  'Moderated':'Проверяется модераторами',
+  'Context':'Контекст',
+  'By who':'По участникам',
+  'Pending':'На проверке',
+  'Description':'Описание',
+  'Reject':'Отклонить',
+  'Approve':'Одобрить',
+  'Explain why this report should be rejected...':'Объясните, почему это сообщение следует отклонить…',
+  'Privacy policy sections':'Разделы политики конфиденциальности',
+  'Districts':'Районы',
+  'For example: a group followed me from the bus stop and kept shouting. I left towards the main road.':'Например: группа людей преследовала меня от автобусной остановки и кричала. Я ушёл(ушла) в сторону главной дороги.',
+  'Privacy':'Конфиденциальность',
+
+  // Additional help, privacy, reporting and dynamic status messages.
+  "Could not send:":"Не удалось отправить:",
+  "Could not load statistics:":"Не удалось загрузить статистику:",
+  "Expires:":"Истекает:",
+  "Pending reports":"Сообщения на проверке",
+  "Report ID:":"ID сообщения:",
+  "Reason:":"Причина:",
+  "Don't have an account?":"Нет аккаунта?",
+  "Already registered?":"Уже зарегистрированы?",
+  "Invalid invitation code format.":"Неверный формат кода приглашения.",
+  "Want to report another situation?":"Хотите сообщить о другой ситуации?",
+  "Step":"Шаг",
+  "of":"из",
+  "Select a district":"Выберите район",
+  "Personal support":"Личная поддержка",
 }
 const KK = {
   Home:'Басты бет',Map:'Карта',Report:'Хабарлау',Help:'Көмек',About:'Жоба туралы','How it works':'Қалай жұмыс істейді',Privacy:'Құпиялылық','Get help':'Көмек алу',Statistics:'Статистика','Quick exit':'Жылдам шығу','Report an incident':'Оқиға туралы хабарлау','Explore the map':'Картаны ашу','Almaty · Student safety':'Алматы · Студенттер қауіпсіздігі','Say it safely.':'Қауіпсіз түрде айтыңыз.','See it clearly.':'Жағдайды анық көріңіз.','No account':'Аккаунт қажет емес','No IP logging':'IP тіркелмейді',Moderated:'Модератор тексереді','Describe the area':'Ауданды көрсетіңіз','Moderators review':'Модераторлар тексереді','Patterns appear':'Картада үрдістер көрінеді','Published reports':'Жарияланған хабарламалар','In the last 30 days':'Соңғы 30 күнде','Most reported category':'Ең жиі санат','More statistics →':'Толық статистика →','Where did it happen?':'Оқиға қай жерде болды?','What happened?':'Не болды?','When it happened':'Қашан болды?','Who was involved':'Кім қатысты?','Anything else':'Қосымша мәлімет','Area map':'Аудан картасы',Districts:'Аудандар','Incident type':'Оқиға түрі','Time of day':'Тәулік уақыты',Day:'Күн','Send report':'Хабарламаны жіберу','Sending…':'Жіберілуде…','Sending...':'Жіберілуде…','Your report':'Сіздің хабарламаңыз','Report steps':'Хабарлау кезеңдері','No pin yet.':'Белгі әлі қойылған жоқ.','Pin placed.':'Белгі қойылды.','Do not include names or phone numbers.':'Аты-жөн мен телефон нөмірін жазбаңыз','Report not sent':'Хабарлама жіберілмеді','Try again':'Қайталап көру','Get help now':'Қазір көмек алу','Approved reports only':'Тек тексерілген хабарламалар','30 days':'30 күн','6 months':'6 ай','1 year':'1 жыл','All time':'Барлық уақыт','Last year':'Өткен жыл','Time range':'Уақыт аралығы','By category':'Санат бойынша','By context':'Мәнмәтін бойынша','By time of day':'Тәулік уақыты бойынша','By who was involved':'Қатысушылар бойынша','No reports yet':'Әзірге хабарлама жоқ','No data yet':'Әзірге дерек жоқ','Not specified':'Көрсетілмеген','Incident date':'Оқиға күні','Person involved':'Қатысушы',Context:'Мәнмәтін',Description:'Сипаттама','Rejection reason':'Қабылдамау себебі',Reject:'Қабылдамау',Approve:'Мақұлдау',Pending:'Тексерілуде',History:'Тарих','Generate invitation':'Шақыру жасау','Sign in':'Кіру','Signing in...':'Кіру орындалуда…','Create account':'Аккаунт ашу','Creating account...':'Аккаунт жасалуда…','Enter your password':'Құпиясөзді енгізіңіз','Repeat your password':'Құпиясөзді қайталаңыз','At least 8 characters':'Кемінде 8 таңба','Password must contain at least 8 characters.':'Құпиясөз кемінде 8 таңбадан тұруы керек.','Passwords do not match.':'Құпиясөздер сәйкес емес.','Please provide a rejection reason.':'Қабылдамау себебін көрсетіңіз.','Approve this report?':'Бұл хабарламаны мақұлдайсыз ба?','Reject this report?':'Бұл хабарламаны қабылдамайсыз ба?','Report approved successfully.':'Хабарлама мақұлданды.','Report rejected successfully.':'Хабарлама қабылданбады.','Choose an area':'Ауданды таңдаңыз','Describe the incident type':'Оқиға түрін көрсетіңіз','Select the time':'Уақытты таңдаңыз','Share who was involved':'Кім қатысқанын көрсетіңіз','Add optional details':'Қосымша мәлімет қосу','Moderation and map':'Модерация және карта',Accessibility:'Қолжетімділік','Text size':'Мәтін өлшемі',Contrast:'Контраст','High contrast':'Жоғары контраст','Reduced motion':'Анимацияны азайту','Dyslexia-friendly font':'Оқуға ыңғайлы қаріп',Reset:'Қалпына келтіру',Close:'Жабу',Language:'Тіл','Accessibility settings':'Қолжетімділік баптаулары','Skip to content':'Мазмұнға өту',Standard:'Қалыпты',
@@ -401,7 +624,428 @@ const KK = {
   'Sending…':'Жіберілуде…',
   'No data yet':'Әзірге дерек жоқ',
   'No reports yet':'Әзірге хабарлама жоқ',
+  'Filters':'Сүзгілер',
+  'Filters active':'Сүзгілер қосулы',
+  'Close filters':'Сүзгілерді жабу',
+  'Period':'Кезең',
+  'Heatmap':'Жылу картасы',
+  'Reset filters':'Сүзгілерді қалпына келтіру',
+  'Show results':'Нәтижелерді көрсету',
+  'Details':'Толығырақ',
+  'Less':'Жасыру',
+  'reports':'хабарлама',
+  'peak':'ең жоғары уақыт',
+  'no peak time':'ең жоғары уақыт жоқ',
+  'last':'соңғы',
+  'Report in this area':'Осы аудан туралы хабарлау',
+  'No reports match these filters':'Бұл сүзгілерге сәйкес хабарлама жоқ',
+  'Try a wider period or another area.':'Ұзағырақ кезеңді немесе басқа ауданды таңдаңыз.',
+  'Morning':'Таңертең',
+  'Day':'Күндіз',
+  'Evening':'Кешке',
+  'Night':'Түнде',
+  'Incident type':'Оқиға түрі',
+  'Time of day':'Тәулік уақыты',
+  'Map filters':'Карта сүзгілері',
+
+  'Pick a district and a few categories. No exact address, no description of a person.':'Аудан мен бірнеше санатты таңдаңыз. Нақты мекенжайды немесе адамды сипаттайтын мәліметті жазбаңыз.',
+  'Trained moderators remove identifying details before anything is published.':'Жарияламас бұрын дайындықтан өткен модераторлар жеке тұлғаны анықтайтын мәліметтерді жояды.',
+  'Reports become area summaries on the map, helping students plan and organisations act.':'Хабарламалар картада аудандық шолуларға айналып, студенттерге жоспар құруға, ұйымдарға әрекет етуге көмектеседі.',
+  'ALMATY':'АЛМАТЫ',
+  'KAZAKHSTAN':'ҚАЗАҚСТАН',
+  'BE SAFE. BE HEARD.':'ҚАУІПСІЗ БОЛЫҢЫЗ. ҮНІҢІЗ ЕСТІЛСІН.',
+  'Explore statistics':'Статистиканы көру',
+
+  'Besafe does not replace the police or support services. If you are in danger, call 102 or 112.':'BeSafe полицияның немесе қолдау қызметтерінің орнына жүрмейді. Қауіп төнсе, 102 немесе 112 нөміріне қоңырау шалыңыз.',
+
+
+  // Full-site page, form, statistics and moderator translations.
+  'Thank you':'Рақмет',
+  'Your report was sent anonymously. It will appear on the map after moderation.':'Хабарламаңыз анонимді түрде жіберілді. Модерациядан кейін картада көрсетіледі.',
+  'Send another report':'Тағы хабарлама жіберу',
+  '1. Mark the location':'1. Орынды белгілеңіз',
+  'Click the map to place the pin, then drag it to the exact spot. The position is randomly shifted before saving to protect your privacy.':'Картадан белгіні қойып, оны қажетті орынға жылжытыңыз. Құпиялылығыңызды қорғау үшін сақтар алдында орын кездейсоқ түрде жылжытылады.',
+  '2. Choose a category':'2. Санатты таңдаңыз',
+  '3. Optional details':'3. Қосымша мәліметтер (міндетті емес)',
+  'Who?':'Кім?',
+  'Perceived motivation':'Болжалды себеп',
+  'Date':'Күні',
+  'Short description':'Қысқаша сипаттама',
+  'This platform does not replace contacting the police or support services.':'Бұл платформа полицияға немесе қолдау қызметтеріне жүгінуді алмастырмайды.',
+  'Counts use approved reports only. Locations are approximate: the map position is shifted by 100-300 m before saving, and no personal data is stored.':'Тек мақұлданған хабарламалар есепке алынады. Орын шамамен көрсетіледі: сақтау алдында картадағы белгі 100–300 м-ге жылжытылады. Жеке деректер сақталмайды.',
+  'Loading...':'Жүктелуде…',
+  'Temporary: counts are computed in the browser because the step 6 migration is not applied to the database yet.':'Уақытша: 6-қадам миграциясы дерекқорға әлі қолданылмағандықтан, статистика браузерде есептеледі.',
+  'No approved reports in this period.':'Бұл кезеңде мақұлданған хабарламалар жоқ.',
+  'Date range':'Күн аралығы',
+  'Respect':'Құрмет',
+  'Responsibility':'Жауапкершілік',
+  'BeSafe is not an emergency service. Do not wait for a report to be reviewed if you need immediate help.':'BeSafe шұғыл қызмет емес. Егер көмек дереу қажет болса, хабарламаның тексерілуін күтпеңіз.',
+  'EMERGENCY':'ШҰҒЫЛ КӨМЕК',
+  'When someone\'s safety is at immediate risk, contact emergency services rather than waiting for a response from BeSafe.':'Біреудің қауіпсіздігіне тікелей қауіп төнсе, BeSafe жауабын күтпей, шұғыл қызметтерге хабарласыңыз.',
+  'POLICE':'ПОЛИЦИЯ',
+  'Read safety information':'Қауіпсіздік туралы ақпаратты оқу',
+  'peak time':'ең жоғары уақыт',
+  'Try a wider period or another area. Fewer reports can also mean fewer people have used Besafe so far.':'Ұзағырақ кезеңді немесе басқа ауданды таңдаңыз. Хабарламалардың аз болуы BeSafe қызметін әзірге аз адам пайдаланғанын да білдіруі мүмкін.',
+  'Clear filters':'Сүзгілерді тазарту',
+  'Incident date':'Оқиға күні',
+  'Person involved':'Оқиғаға қатысқан адам',
+  'Rejection reason':'Қабылдамау себебі',
+  'Loading moderator dashboard...':'Модератор панелі жүктелуде…',
+  'Access denied':'Қол жеткізуге тыйым салынды',
+  'Your account does not have moderator permissions.':'Тіркелгіңізде модератор құқықтары жоқ.',
+  'Back to login':'Кіру бетіне оралу',
+  'BeSafe · Moderator Portal':'BeSafe · Модератор кабинеті',
+  'Moderation Dashboard':'Модерация панелі',
+  'Review anonymous reports before publication.':'Анонимді хабарламаларды жарияламас бұрын тексеріңіз.',
+  'Sign out':'Шығу',
+  'Administrator tools':'Әкімші құралдары',
+  'Moderator invitations':'Модератор шақырулары',
+  'Create a one-time invitation for a new moderator. Each invitation expires after 24 hours.':'Жаңа модераторға бір реттік шақыру жасаңыз. Әр шақыру 24 сағаттан кейін жарамсыз болады.',
+  'One-time invitation code':'Бір реттік шақыру коды',
+  'Copy invitation code':'Шақыру кодын көшіру',
+  'Copy and share this code securely. It will not be shown again after leaving this page.':'Бұл кодты көшіріп, қауіпсіз түрде жіберіңіз. Беттен шыққаннан кейін ол қайта көрсетілмейді.',
+  'Moderation history':'Модерация тарихы',
+  'All caught up!':'Барлығы тексерілді!',
+  'There are no reports waiting for moderation.':'Модерацияны күтіп тұрған хабарламалар жоқ.',
+  'Recent decisions':'Соңғы шешімдер',
+  'No moderation decisions have been recorded yet.':'Модерация шешімдері әлі тіркелмеген.',
+  'Welcome back':'Қайта қош келдіңіз',
+  'Sign in to review and moderate submitted reports.':'Жіберілген хабарламаларды тексеру және модерациялау үшін кіріңіз.',
+  'Email address':'Электрондық пошта',
+  'Password':'Құпиясөз',
+  'Invitation code (for new moderators)':'Шақыру коды (жаңа модераторларға)',
+  'Register with an invitation':'Шақыру арқылы тіркелу',
+  'Back to BeSafe':'BeSafe сайтына оралу',
+  'Register to join the BeSafe moderation team.':'BeSafe модераторлар тобына қосылу үшін тіркеліңіз.',
+  'Confirm password':'Құпиясөзді растаңыз',
+  'Invitation code':'Шақыру коды',
+  'A valid invitation is required for moderator access. The initial administrator is promoted separately.':'Модератор ретінде кіру үшін жарамды шақыру қажет. Алғашқы әкімші бөлек тағайындалады.',
+  'Where did it happen?':'Оқиға қай жерде болды?',
+  'The saved point is moved by 100–300 metres inside the district, so it can never be traced back to you.':'Сақталған белгі аудан ішінде 100–300 метрге жылжытылады, сондықтан оны нақты орналасқан жеріңізбен байланыстыру мүмкін емес.',
+  'What happened?':'Не болды?',
+  'Pick the closest match. There is no wrong answer, and you can add detail later.':'Ең сәйкес нұсқаны таңдаңыз. Қате жауап жоқ, мәліметтерді кейін қосуға болады.',
+  'One report per situation is enough. If it happened more than once, describe the most recent time.':'Бір жағдайға бір хабарлама жеткілікті. Егер бірнеше рет қайталанса, соңғы жағдайды сипаттаңыз.',
+  'When did it happen?':'Бұл қашан болды?',
+  'A rough time is enough. We only store the date and a part of the day, never a timestamp.':'Шамамен уақыт жеткілікті. Біз нақты уақытты емес, тек күн мен тәуліктің бөлігін сақтаймыз.',
+  'Part of the day':'Тәулік бөлігі',
+  'Who was involved?':'Кім қатысты?',
+  'This helps see patterns. Choose “Prefer not to say” if you would rather skip it.':'Бұл үрдістерді анықтауға көмектеседі. Жауап бергіңіз келмесе, «Көрсеткім келмейді» нұсқасын таңдаңыз.',
+  'Anything else?':'Қосымша мәлімет бар ма?',
+  'Optional. Describe what happened in your own words. Please leave out names, phone numbers and addresses.':'Міндетті емес. Болған жағдайды өз сөзіңізбен сипаттаңыз. Аты-жөнді, телефон нөмірлерін және мекенжайларды жазбаңыз.',
+  'Short description (optional)':'Қысқаша сипаттама (міндетті емес)',
+  'It looks like a phone number. Numbers are visible to moderators and can identify someone.':'Бұл телефон нөміріне ұқсайды. Нөмірлер модераторларға көрінеді және адамды анықтауы мүмкін.',
+  'Fix it':'Түзету',
+  'On send, the report becomes':'Жіберілгеннен кейін хабарлама мәртебесі',
+  'pending':'тексерілуде',
+  '. Moderators check it for identifying details, then it appears on the map. You can close this tab after sending; nothing is sent twice.':'. Модераторлар жеке тұлғаны анықтайтын деректерді тексереді, содан кейін хабарлама картада көрсетіледі. Жібергеннен кейін бетті жабуға болады — хабарлама қайталап жіберілмейді.',
+  'Security verification':'Қауіпсіздікті тексеру',
+  'Please complete the security check before sending your report.':'Хабарламаны жібермес бұрын қауіпсіздік тексеруінен өтіңіз.',
+  'Back':'Артқа',
+  'Continue':'Жалғастыру',
+  'No account, no IP logging. A draft is kept only in this browser.':'Аккаунт қажет емес, IP тіркелмейді. Нобай тек осы браузерде сақталады.',
+  'Your report is anonymous':'Хабарламаңыз анонимді',
+  'No name or account':'Аты-жөн және аккаунт қажет емес',
+  'No exact location':'Нақты мекенжай көрсетілмейді',
+  'No device or IP address':'Құрылғы немесе IP мекенжайы тіркелмейді',
+  'Moderated before publishing':'Жарияланар алдында тексеріледі',
+  'Besafe is not an emergency service. Call':'BeSafe шұғыл қызмет емес. Қоңырау шалыңыз',
+  'Report received':'Хабарлама қабылданды',
+  'Thank you for telling us.':'Бізге хабарлағаныңыз үшін рақмет.',
+  'Your report was sent without your name. Moderators will review it and remove anything identifying before it becomes an area summary on the map.':'Хабарламаңыз аты-жөніңізсіз жіберілді. Модераторлар оны тексеріп, жеке тұлғаны анықтайтын мәліметтерді алып тастағаннан кейін картадағы аудандық қорытындыға қосады.',
+  'See the map':'Картаны көру',
+  'Back to home':'Басты бетке оралу',
+  'Sent':'Жіберілді',
+  'Just now. Stored as pending.':'Жаңа ғана жіберілді. Тексеруді күтуде.',
+  'Moderation':'Модерация',
+  'Usually within a few days. Identifying details are removed.':'Әдетте бірнеше күн ішінде. Жеке тұлғаны анықтайтын мәліметтер жойылады.',
+  'On the map':'Картада',
+  'Only the district, category, part of day and date are shown.':'Картада тек аудан, санат, тәулік бөлігі және күн көрсетіледі.',
+  'Need support now?':'Қазір көмек қажет пе?',
+  'Find helplines, centres and legal aid in Almaty →':'Алматыдағы сенім телефондары, қолдау орталықтары және заң көмегін табу →',
+  'Start a new report':'Жаңа хабарлама бастау',
+  'First report date':'Алғашқы хабарлама күні',
+  'Statistics are currently calculated in the browser because the database statistics function is not available.':'Дерекқордың статистика функциясы қолжетімсіз болғандықтан, статистика қазір браузерде есептеледі.',
+  'Approved reports':'Мақұлданған хабарламалар',
+  'Loading statistics...':'Статистика жүктелуде…',
+  'BE SAFE ALMATY':'BE SAFE ALMATY',
+  'Explore statistics':'Статистиканы көру',
+  'Quick exit':'Жылдам шығу',
+  'Accessibility':'Қолжетімділік',
+  'Accessibility settings':'Қолжетімділік баптаулары',
+  'Text size':'Мәтін өлшемі',
+  'High contrast':'Жоғары контраст',
+  'Reduced motion':'Анимацияны азайту',
+  'Dyslexia-friendly font':'Оқуға ыңғайлы қаріп',
+  'Reset':'Қалпына келтіру',
+  'Close':'Жабу',
+  'Skip to content':'Мазмұнға өту',
+  'About':'Жоба туралы',
+  'How it works':'Қалай жұмыс істейді',
+  'Get help':'Көмек алу',
+  'Statistics':'Статистика',
+  'Report an incident':'Оқиға туралы хабарлау',
+  'Explore the map':'Картаны ашу',
+  'No account':'Аккаунт қажет емес',
+  'No IP logging':'IP тіркелмейді',
+  'Published reports':'Жарияланған хабарламалар',
+  'In the last 30 days':'Соңғы 30 күнде',
+  'Most reported category':'Ең жиі санат',
+  'Almaty · Student safety':'Алматы · Студенттер қауіпсіздігі',
+  'Say it safely.':'Қауіпсіз түрде айтыңыз.',
+  'See it clearly.':'Жағдайды анық көріңіз.',
+  'An anonymous way to report harassment and see which areas of Almaty students feel unsafe. No name, no account, no tracking.':'Қудалау туралы анонимді хабарлап, Алматының қай аудандарында студенттер өздерін қауіпсіз сезінбейтінін көруге арналған тәсіл. Аты-жөн, аккаунт және бақылау жоқ.',
+  'Loading':'Жүктелуде',
+  'No':'Жоқ',
+  'Yes':'Иә',
+  'Cancel':'Бас тарту',
+  'Save':'Сақтау',
+  'Copy':'Көшіру',
+  'Copied':'Көшірілді',
+  'Submit':'Жіберу',
+  'Optional':'Міндетті емес',
+  'Required':'Міндетті',
+  'Select...':'Таңдаңыз…',
+  'Choose...':'Таңдаңыз…',
+  'No results':'Нәтиже жоқ',
+  'Error':'Қате',
+  'Success':'Сәтті',
+  'Something went wrong. Please try again.':'Бірдеңе дұрыс болмады. Қайталап көріңіз.',
+  'Network error. Please try again.':'Желі қатесі. Қайталап көріңіз.',
+  'Please check the required fields.':'Міндетті өрістерді тексеріңіз.',
+
+  // Navigation labels, placeholders and dynamic moderation labels.
+  'Main':'Негізгі навигация',
+  'Secondary':'Қосымша навигация',
+  'Besafe home':'BeSafe басты беті',
+  'Besafe shield':'BeSafe логотипі',
+  'Language':'Тіл',
+  'Moderated':'Модераторлар тексереді',
+  'Context':'Мәнмәтін',
+  'By who':'Қатысушылар бойынша',
+  'Pending':'Тексерілуде',
+  'Description':'Сипаттама',
+  'Reject':'Қабылдамау',
+  'Approve':'Мақұлдау',
+  'Explain why this report should be rejected...':'Бұл хабарламаны неге қабылдамау керегін түсіндіріңіз…',
+  'Privacy policy sections':'Құпиялылық саясатының бөлімдері',
+  'Districts':'Аудандар',
+  'For example: a group followed me from the bus stop and kept shouting. I left towards the main road.':'Мысалы: бір топ адам аялдамадан бастап артымнан еріп, айқайлады. Мен үлкен жолға қарай кеттім.',
+  'Privacy':'Құпиялылық',
+
+  // Additional help, privacy, reporting and dynamic status messages.
+  "Could not send:":"Жіберу мүмкін болмады:",
+  "Could not load statistics:":"Статистиканы жүктеу мүмкін болмады:",
+  "Expires:":"Жарамдылық мерзімі:",
+  "Pending reports":"Тексеріліп жатқан хабарламалар",
+  "Report ID:":"Хабарлама ID:",
+  "Reason:":"Себебі:",
+  "Don't have an account?":"Аккаунтыңыз жоқ па?",
+  "Already registered?":"Тіркеліп қойдыңыз ба?",
+  "Invalid invitation code format.":"Шақыру кодының пішімі қате.",
+  "Want to report another situation?":"Басқа жағдай туралы хабарлағыңыз келе ме?",
+  "Step":"Қадам",
+  "of":"/",
+  "Select a district":"Ауданды таңдаңыз",
+  "Personal support":"Жеке қолдау",
 }
+
+// Coverage pass: report wizard, database-derived statistics and privacy policy.
+// Keep keys identical to the source English labels so dynamic DOM text can be translated.
+Object.assign(RU, {
+  'Your report':'Ваше сообщение',
+  'Area':'Район','Where did it happen':'Где это произошло',
+  'Incident':'Происшествие','What happened':'Что произошло',
+  'Time':'Время','When it happened':'Когда это произошло',
+  'Person':'Участник','Who was involved':'Кто был вовлечён',
+  'Details':'Подробности','Anything else':'Дополнительные сведения',
+  'Step 1 of 5':'Шаг 1 из 5','Step 2 of 5':'Шаг 2 из 5','Step 3 of 5':'Шаг 3 из 5','Step 4 of 5':'Шаг 4 из 5','Step 5 of 5':'Шаг 5 из 5',
+  'Choose a district or the area you know best. We never ask for a street or an exact address.':'Выберите район или знакомую местность. Мы никогда не просим указывать улицу или точный адрес.',
+  'The saved point is moved by 100–300 metres inside the district, so it can never be traced back to you.':'Сохранённая точка смещается на 100–300 метров внутри района, поэтому её нельзя связать с вашим точным местоположением.',
+  'Choose a district or the area you know best.':'Выберите район или знакомую местность.',
+  'Centre, Panfilov and Abay':'Центр, Панфилова и Абая',
+  'Kok-Tobe, city centre south':'Кок-Тобе, южная часть центра',
+  'West side, Tole bi':'Западная часть, улица Толе би',
+  'North-west outskirts':'Северо-западная окраина',
+  'South-east, mountains':'Юго-восток, горы',
+  'East side, airports road':'Восточная часть, дорога к аэропорту',
+  'North, railway areas':'Северная часть, район железной дороги',
+  'Far north-east':'Крайний северо-восток',
+  'We will use the city centre':'Будет использован центр города',
+  'Not sure':'Не уверена / не уверен',
+  'By category':'По категориям','By context':'По месту происшествия','By time of day':'По времени суток','By who was involved':'По участникам',
+  'Leisure / nightlife':'Досуг / ночная жизнь','School / university':'Школа / университет',
+  'Drink spiking':'Подмешивание веществ в напиток','Sexual violence':'Сексуальное насилие',
+  'Stalking':'Преследование','Following':'Преследование','Emotional':'Психологическое давление','Emotional pressure':'Психологическое давление',
+  'Physical':'Физическое воздействие','Unwanted contact':'Нежелательный физический контакт',
+  'Threat':'Угрозы','Threats':'Угрозы','Harassment':'Домогательства','Online':'Онлайн',
+  'Known':'Знакомый человек','Unknown':'Незнакомый человек','Known person':'Знакомый человек',
+  'Public space':'Общественное место','Workplace':'Рабочее место','Transport':'Транспорт',
+  'Relationship':'Отношения','Medical':'Медицинское учреждение','Home':'Дом',
+  'Misogyny':'Мизогиния','Queerphobia':'Квирфобия','Transphobia':'Трансфобия','Racism':'Расизм','Ableism':'Дискриминация по инвалидности','Ageism':'Эйджизм','Abuse of power':'Злоупотребление властью','Personal conflict':'Личный конфликт',
+  'YOUR INFORMATION':'ВАША ИНФОРМАЦИЯ','Privacy policy':'Политика конфиденциальности',
+  '1. Our privacy principles':'1. Принципы конфиденциальности',
+  '2. Information in a report':'2. Информация в сообщении',
+  '3. Moderation and publication':'3. Модерация и публикация',
+  '4. Location information':'4. Информация о местоположении',
+  '5. Your choices':'5. Ваш выбор','6. Questions':'6. Вопросы',
+  'Our privacy principles':'Наши принципы конфиденциальности',
+  'Information in a report':'Информация в сообщении',
+  'Moderation and publication':'Модерация и публикация',
+  'Location information':'Информация о местоположении',
+  'Your choices':'Ваш выбор','Questions':'Вопросы',
+  'A report can contain an approximate area, an incident category, information about who was involved, a date, a part of the day and an optional description.':'Сообщение может содержать примерный район, категорию происшествия, сведения об участниках, дату, время суток и необязательное описание.',
+  'The application sends these report fields to its database so reports can be reviewed and aggregated.':'Приложение отправляет эти данные в базу, чтобы сообщения можно было проверить и объединить в статистику.',
+  'Submitted reports are not automatically published. They are stored with a pending status until reviewed.':'Отправленные сообщения не публикуются автоматически. До проверки они хранятся со статусом ожидания.',
+  'Only approved reports are used in public map and statistical views.':'В публичной карте и статистике используются только одобренные сообщения.',
+  'The report form asks you to select an approximate district or area rather than entering your home address or exact location.':'В форме нужно выбрать примерный район, а не указывать домашний адрес или точное местоположение.',
+  'The description is optional. You can leave it blank and should avoid sharing details that identify you or another person.':'Описание необязательно. Его можно оставить пустым; не добавляйте сведения, позволяющие установить вашу личность или личность другого человека.',
+  'You can review the information you enter before submitting your report.':'Перед отправкой вы можете проверить введённую информацию.',
+  'For questions about the project, its operation or privacy practices, use the Help section.':'Если у вас есть вопросы о проекте, его работе или конфиденциальности, перейдите в раздел «Помощь».',
+  'BeSafe is an informational project and is not a replacement for emergency or professional support.':'BeSafe — информационный проект, он не заменяет экстренную или профессиональную помощь.',
+  'Our privacy principles':'Наши принципы конфиденциальности',
+  'Report received':'Сообщение получено','Thank you for telling us.':'Спасибо, что рассказали нам.',
+  'Your report was sent without your name. Moderators will review it and remove anything identifying before it becomes an area summary on the map.':'Ваше сообщение отправлено без указания имени. Модераторы проверят его и удалят личные данные, прежде чем информация появится в сводке района на карте.',
+  'See the map':'Посмотреть карту','Back to home':'На главную','Sent':'Отправлено',
+  'Just now. Stored as pending.':'Только что. Сохранено и ожидает проверки.',
+  'Moderation':'Модерация','Usually within a few days. Identifying details are removed.':'Обычно занимает несколько дней. Личные данные удаляются.',
+  'On the map':'На карте','Only the district, category, part of day and date are shown.':'Отображаются только район, категория, время суток и дата.',
+  'Need support now?':'Нужна помощь прямо сейчас?','Find helplines, centres and legal aid in Almaty →':'Найти телефоны доверия, центры поддержки и юридическую помощь в Алматы →',
+  'Want to report another situation?':'Хотите сообщить о другой ситуации?','Start a new report':'Начать новое сообщение',
+  'Day':'День','Back':'Назад','Continue':'Продолжить','Send report':'Отправить сообщение',
+  'Short description (optional)':'Краткое описание (необязательно)',
+  'For example: a group followed me from the bus stop and kept shouting. I left towards the main road.':'Например: группа людей шла за мной от остановки и кричала. Я ушла в сторону главной дороги.',
+  'It looks like a phone number. Numbers are visible to moderators and can identify someone.':'Похоже, это номер телефона. Его увидят модераторы, и он может раскрыть личность человека.',
+  'Fix it':'Исправить','Security verification':'Проверка безопасности',
+  'Please complete the security check before sending your report.':'Пройдите проверку безопасности перед отправкой сообщения.',
+  'On send, the report becomes':'После отправки сообщение получит статус',
+  'pending':'ожидает проверки','No account, no IP logging. A draft is kept only in this browser.':'Без аккаунта и записи IP-адреса. Черновик хранится только в этом браузере.',
+  'Your report is anonymous':'Ваше сообщение анонимно','No name or account':'Без имени и аккаунта','No exact location':'Без точного местоположения','No device or IP address':'Без данных устройства и IP-адреса','Moderated before publishing':'Проверяется перед публикацией',
+  'Are you in danger now?':'Вы сейчас в опасности?','Besafe is not an emergency service. Call':'BeSafe не является экстренной службой. Позвоните по номеру',
+  'Report not sent':'Сообщение не отправлено','Saved draft':'Сохранённый черновик','Area not chosen':'Район не выбран','Incident type not chosen':'Тип происшествия не выбран','Time not chosen':'Время не выбрано',
+  'Try again':'Повторить','Get help now':'Получить помощь',
+  'Step':'Шаг','of':'из','Where did it happen?':'Где это произошло?','What happened?':'Что произошло?','When did it happen?':'Когда это произошло?','Who was involved?':'Кто был вовлечён?','Anything else?':'Что-нибудь ещё?',
+  'Pick the closest match. There is no wrong answer, and you can add detail later.':'Выберите наиболее подходящий вариант. Здесь нет неправильного ответа — подробности можно добавить позже.',
+  'A rough time is enough. We only store the date and a part of the day, never a timestamp.':'Достаточно примерного времени. Мы сохраняем только дату и часть дня, но не точное время.',
+  'This helps see patterns. Choose “Prefer not to say” if you would rather skip it.':'Это помогает выявлять закономерности. Если не хотите отвечать, выберите «Не хочу указывать».',
+  'Optional. Describe what happened in your own words. Please leave out names, phone numbers and addresses.':'Необязательно. Опишите произошедшее своими словами. Не указывайте имена, номера телефонов и адреса.',
+  'The connection dropped or the server refused the report. Nothing was published, and your answers are still saved on this device.':'Соединение прервалось или сервер отклонил сообщение. Ничего не опубликовано, ваши ответы сохранены на этом устройстве.',
+  'Could not load statistics:':'Не удалось загрузить статистику:',
+  'Statistics are currently calculated in the browser because the database statistics function is not available.':'Сейчас статистика рассчитывается в браузере, поскольку функция статистики базы данных недоступна.',
+  'An overview of approved reports. These numbers describe submitted reports, not the total number of incidents in the city.':'Обзор одобренных сообщений. Эти цифры отражают отправленные сообщения, а не общее число происшествий в городе.',
+  'First report date':'Дата первого сообщения','Approved reports':'Одобренные сообщения','In the last 30 days':'За последние 30 дней','Most reported category':'Самая частая категория','No approved reports in this period.':'За этот период нет одобренных сообщений.',
+  'All time':'За всё время','Last 30 days':'За последние 30 дней','Last 90 days':'За последние 90 дней','Last year':'За последний год','Loading statistics...':'Загрузка статистики…','No data yet':'Пока нет данных'
+});
+Object.assign(KK, {
+  'Your report':'Сіздің хабарламаңыз',
+  'Area':'Аудан','Where did it happen':'Оқиға қай жерде болды',
+  'Incident':'Оқиға','What happened':'Не болды',
+  'Time':'Уақыт','When it happened':'Қашан болды',
+  'Person':'Қатысушы','Who was involved':'Кім қатысты',
+  'Details':'Толығырақ','Anything else':'Қосымша мәлімет',
+  'Step 1 of 5':'1 / 5-қадам','Step 2 of 5':'2 / 5-қадам','Step 3 of 5':'3 / 5-қадам','Step 4 of 5':'4 / 5-қадам','Step 5 of 5':'5 / 5-қадам',
+  'Choose a district or the area you know best. We never ask for a street or an exact address.':'Өзіңіз жақсы білетін ауданды немесе аумақты таңдаңыз. Көше не нақты мекенжай сұралмайды.',
+  'The saved point is moved by 100–300 metres inside the district, so it can never be traced back to you.':'Сақталған белгі аудан ішінде 100–300 метрге жылжытылады, сондықтан оны нақты орналасқан жеріңізбен байланыстыру мүмкін емес.',
+  'Centre, Panfilov and Abay':'Орталық, Панфилов және Абай көшелері',
+  'Kok-Tobe, city centre south':'Көктөбе, орталықтың оңтүстігі',
+  'West side, Tole bi':'Батыс бөлік, Төле би көшесі',
+  'North-west outskirts':'Солтүстік-батыс шет аймақ',
+  'South-east, mountains':'Оңтүстік-шығыс, таулар',
+  'East side, airports road':'Шығыс бөлік, әуежай жолы',
+  'North, railway areas':'Солтүстік бөлік, теміржол маңы',
+  'Far north-east':'Қиыр солтүстік-шығыс',
+  'We will use the city centre':'Қала орталығы пайдаланылады','Not sure':'Нақты білмеймін',
+  'By category':'Санаттар бойынша','By context':'Оқиға орны бойынша','By time of day':'Тәулік уақыты бойынша','By who was involved':'Қатысушылар бойынша',
+  'Leisure / nightlife':'Демалыс / түнгі өмір','School / university':'Мектеп / университет',
+  'Drink spiking':'Сусынға есірткі не басқа зат қосу','Sexual violence':'Жыныстық зорлық-зомбылық',
+  'Stalking':'Қудалау','Following':'Ізіне түсу','Emotional':'Психологиялық қысым','Emotional pressure':'Психологиялық қысым',
+  'Physical':'Физикалық күш көрсету','Unwanted contact':'Қалаусыз физикалық жанасу',
+  'Threat':'Қоқан-лоқы','Threats':'Қорқыту','Harassment':'Қудалау','Online':'Интернетте',
+  'Known':'Таныс адам','Unknown':'Бейтаныс адам',
+  'Public space':'Қоғамдық орын','Workplace':'Жұмыс орны','Transport':'Көлік','Relationship':'Қарым-қатынас','Medical':'Медициналық мекеме','Home':'Үй',
+  'Misogyny':'Әйелдерді жек көру','Queerphobia':'Квир адамдарға өшпенділік','Transphobia':'Трансфобия','Racism':'Нәсілшілдік','Ableism':'Мүгедектігі бар адамдарды кемсіту','Ageism':'Жасына қарай кемсіту','Abuse of power':'Билікті теріс пайдалану','Personal conflict':'Жеке жанжал',
+  'YOUR INFORMATION':'СІЗДІҢ АҚПАРАТЫҢЫЗ','Privacy policy':'Құпиялылық саясаты',
+  '1. Our privacy principles':'1. Құпиялылық қағидаттары','2. Information in a report':'2. Хабарламадағы ақпарат','3. Moderation and publication':'3. Модерация және жариялау','4. Location information':'4. Орналасқан жер туралы ақпарат','5. Your choices':'5. Сіздің таңдауыңыз','6. Questions':'6. Сұрақтар',
+  'Our privacy principles':'Құпиялылық қағидаттарымыз','Information in a report':'Хабарламадағы ақпарат','Moderation and publication':'Модерация және жариялау','Location information':'Орналасқан жер туралы ақпарат','Your choices':'Сіздің таңдауыңыз','Questions':'Сұрақтар',
+  'A report can contain an approximate area, an incident category, information about who was involved, a date, a part of the day and an optional description.':'Хабарламада шамамен аудан, оқиға санаты, қатысушылар туралы мәлімет, күн, тәулік бөлігі және міндетті емес сипаттама болуы мүмкін.',
+  'The application sends these report fields to its database so reports can be reviewed and aggregated.':'Қосымша хабарламаларды тексеру және жинақтау үшін осы деректерді дерекқорға жібереді.',
+  'Submitted reports are not automatically published. They are stored with a pending status until reviewed.':'Жіберілген хабарламалар автоматты түрде жарияланбайды. Тексерілгенге дейін олар күту мәртебесінде сақталады.',
+  'Only approved reports are used in public map and statistical views.':'Қоғамдық карта мен статистикада тек мақұлданған хабарламалар қолданылады.',
+  'The report form asks you to select an approximate district or area rather than entering your home address or exact location.':'Хабарлама нысанында үй мекенжайын немесе нақты орынды емес, шамамен ауданды таңдау сұралады.',
+  'The description is optional. You can leave it blank and should avoid sharing details that identify you or another person.':'Сипаттама міндетті емес. Оны бос қалдыруға болады; өзіңізді немесе басқа адамды анықтайтын мәліметтерді жазбаңыз.',
+  'You can review the information you enter before submitting your report.':'Хабарламаны жібермес бұрын енгізілген ақпаратты тексере аласыз.',
+  'For questions about the project, its operation or privacy practices, use the Help section.':'Жоба, оның жұмысы немесе құпиялылық туралы сұрақтарыңыз болса, «Көмек» бөліміне өтіңіз.',
+  'BeSafe is an informational project and is not a replacement for emergency or professional support.':'BeSafe — ақпараттық жоба, ол шұғыл немесе кәсіби көмектің орнына жүрмейді.',
+  'Report received':'Хабарлама қабылданды','Thank you for telling us.':'Бізге хабарлағаныңызға рақмет.',
+  'Your report was sent without your name. Moderators will review it and remove anything identifying before it becomes an area summary on the map.':'Хабарламаңыз атыңыз көрсетілмей жіберілді. Модераторлар оны тексеріп, жеке басыңызды анықтайтын мәліметтерді алып тастағаннан кейін картада аудандық жинақ ретінде көрсетеді.',
+  'See the map':'Картаны көру','Back to home':'Басты бетке оралу','Sent':'Жіберілді',
+  'Just now. Stored as pending.':'Жаңа ғана. Тексеруді күтуде.','Moderation':'Модерация','Usually within a few days. Identifying details are removed.':'Әдетте бірнеше күн ішінде. Жеке мәліметтер өшіріледі.',
+  'On the map':'Картада','Only the district, category, part of day and date are shown.':'Тек аудан, санат, тәулік бөлігі және күн көрсетіледі.',
+  'Need support now?':'Қазір көмек қажет пе?','Find helplines, centres and legal aid in Almaty →':'Алматыдағы сенім телефондары, қолдау орталықтары және заң көмегін табу →',
+  'Want to report another situation?':'Басқа жағдай туралы хабарлағыңыз келе ме?','Start a new report':'Жаңа хабарлама бастау',
+  'Day':'Күн','Back':'Артқа','Continue':'Жалғастыру','Send report':'Хабарламаны жіберу',
+  'Short description (optional)':'Қысқаша сипаттама (міндетті емес)',
+  'For example: a group followed me from the bus stop and kept shouting. I left towards the main road.':'Мысалы: бір топ адам аялдамадан бастап артымнан еріп, айқайлады. Мен үлкен жолға қарай кеттім.',
+  'It looks like a phone number. Numbers are visible to moderators and can identify someone.':'Бұл телефон нөміріне ұқсайды. Оны модераторлар көреді және ол адамның кім екенін анықтауы мүмкін.',
+  'Fix it':'Түзету','Security verification':'Қауіпсіздік тексеруі','Please complete the security check before sending your report.':'Хабарламаны жібермес бұрын қауіпсіздік тексеруінен өтіңіз.',
+  'On send, the report becomes':'Жіберілгеннен кейін хабарлама мәртебесі','pending':'тексерілуде',
+  'No account, no IP logging. A draft is kept only in this browser.':'Аккаунт қажет емес, IP тіркелмейді. Жоба тек осы браузерде сақталады.',
+  'Your report is anonymous':'Хабарламаңыз анонимді','No name or account':'Аты-жөн және аккаунт қажет емес','No exact location':'Нақты мекенжай көрсетілмейді','No device or IP address':'Құрылғы немесе IP мекенжайы тіркелмейді','Moderated before publishing':'Жарияланар алдында тексеріледі',
+  'Are you in danger now?':'Қазір қауіп төніп тұр ма?','Besafe is not an emergency service. Call':'BeSafe шұғыл қызмет емес. Қоңырау шалыңыз:',
+  'Report not sent':'Хабарлама жіберілмеді','Saved draft':'Сақталған нобай','Area not chosen':'Аудан таңдалмаған','Incident type not chosen':'Оқиға түрі таңдалмаған','Time not chosen':'Уақыт таңдалмаған',
+  'Try again':'Қайталап көру','Get help now':'Қазір көмек алу',
+  'Step':'Қадам','of':'/','Where did it happen?':'Оқиға қай жерде болды?','What happened?':'Не болды?','When did it happen?':'Қашан болды?','Who was involved?':'Кім қатысты?','Anything else?':'Қосымша мәлімет бар ма?',
+  'Pick the closest match. There is no wrong answer, and you can add detail later.':'Ең сәйкес нұсқаны таңдаңыз. Қате жауап жоқ, қосымша мәліметті кейін қоса аласыз.',
+  'A rough time is enough. We only store the date and a part of the day, never a timestamp.':'Шамамен уақыт жеткілікті. Біз нақты уақыт белгісін емес, тек күн мен тәулік бөлігін сақтаймыз.',
+  'This helps see patterns. Choose “Prefer not to say” if you would rather skip it.':'Бұл заңдылықтарды байқауға көмектеседі. Жауап бергіңіз келмесе, «Айтқым келмейді» нұсқасын таңдаңыз.',
+  'Optional. Describe what happened in your own words. Please leave out names, phone numbers and addresses.':'Міндетті емес. Болған жағдайды өз сөзіңізбен сипаттаңыз. Аты-жөн, телефон нөмірі және мекенжай жазбаңыз.',
+  'The connection dropped or the server refused the report. Nothing was published, and your answers are still saved on this device.':'Байланыс үзілді немесе сервер хабарламаны қабылдамады. Ештеңе жарияланған жоқ, жауаптарыңыз осы құрылғыда сақталды.',
+  'Could not load statistics:':'Статистиканы жүктеу мүмкін болмады:',
+  'Statistics are currently calculated in the browser because the database statistics function is not available.':'Дерекқордың статистика функциясы қолжетімсіз болғандықтан, статистика қазір браузерде есептеледі.',
+  'An overview of approved reports. These numbers describe submitted reports, not the total number of incidents in the city.':'Мақұлданған хабарламаларға шолу. Бұл сандар қаладағы барлық оқиғаларды емес, жіберілген хабарламаларды көрсетеді.',
+  'First report date':'Алғашқы хабарлама күні','Approved reports':'Мақұлданған хабарламалар','In the last 30 days':'Соңғы 30 күнде','Most reported category':'Ең жиі кездесетін санат','No approved reports in this period.':'Бұл кезеңде мақұлданған хабарламалар жоқ.',
+  'All time':'Барлық уақыт','Last 30 days':'Соңғы 30 күн','Last 90 days':'Соңғы 90 күн','Last year':'Өткен жыл','Loading statistics...':'Статистика жүктелуде…','No data yet':'Әзірге дерек жоқ'
+});
+
+
+Object.assign(RU, {
+  'Comments, shouting, unwanted attention':'Комментарии, крики, нежелательное внимание',
+  'On foot, by car or online':'Пешком, на машине или онлайн',
+  'Touching, blocking, physical force':'Прикосновения, блокирование пути, физическая сила',
+  'Intimidation or threats of harm':'Запугивание или угрозы причинить вред',
+  'Control, humiliation, coercion':'Контроль, унижение, принуждение',
+  'Drink spiked or you suspect it':'В напиток что-то подмешали или вы подозреваете это',
+  'Sexual violence or coercion':'Сексуальное насилие или принуждение',
+  'Messages, posts, online contact':'Сообщения, публикации, онлайн-контакт',
+  'Describe it in the next steps':'Опишите на следующем этапе',
+  'Someone you did not know':'Человек, которого вы не знали',
+  'Someone you know a little':'Человек, которого вы немного знаете',
+  'Study or work setting':'Учёба или работа','You can skip this':'Это можно пропустить',
+  '6:00 to 12:00':'С 6:00 до 12:00','12:00 to 18:00':'С 12:00 до 18:00',
+  '18:00 to 23:00':'С 18:00 до 23:00','23:00 to 6:00':'С 23:00 до 6:00',
+  'This week':'На этой неделе','Earlier':'Ранее','Yesterday':'Вчера',
+  'Following':'Преследование','Physical':'Физическое воздействие','Emotional':'Психологическое давление',
+  'Threat':'Угрозы','Known':'Знакомый человек','Unknown':'Незнакомый человек'
+});
+Object.assign(KK, {
+  'Comments, shouting, unwanted attention':'Жағымсыз пікірлер, айқайлау, мазалау',
+  'On foot, by car or online':'Жаяу, көлікпен немесе интернетте',
+  'Touching, blocking, physical force':'Жанасу, жолды бөгеу, физикалық күш қолдану',
+  'Intimidation or threats of harm':'Қорқыту немесе зиян келтіру қаупі',
+  'Control, humiliation, coercion':'Бақылау, қорлау, мәжбүрлеу',
+  'Drink spiked or you suspect it':'Сусынға бір нәрсе қосылған немесе солай деп күдіктенесіз',
+  'Sexual violence or coercion':'Жыныстық зорлық-зомбылық немесе мәжбүрлеу',
+  'Messages, posts, online contact':'Хабарламалар, жазбалар, интернеттегі байланыс',
+  'Describe it in the next steps':'Келесі қадамда сипаттаңыз',
+  'Someone you did not know':'Таныс емес адам',
+  'Someone you know a little':'Аздап таныс адам',
+  'Study or work setting':'Оқу немесе жұмыс ортасы','You can skip this':'Бұл сұрақты өткізіп жіберуге болады',
+  '6:00 to 12:00':'06:00–12:00','12:00 to 18:00':'12:00–18:00',
+  '18:00 to 23:00':'18:00–23:00','23:00 to 6:00':'23:00–06:00',
+  'This week':'Осы аптада','Earlier':'Бұрынырақ','Yesterday':'Кеше',
+  'Following':'Ізіне түсу','Physical':'Физикалық күш көрсету','Emotional':'Психологиялық қысым',
+  'Threat':'Қоқан-лоқы','Known':'Таныс адам','Unknown':'Бейтаныс адам'
+});
+
 const STORE = 'besafe-accessibility-v1'
 const originalTextNodes = new WeakMap()
 const originalAttributeValues = new WeakMap()
@@ -419,47 +1063,102 @@ export default function LanguageAccessibility() {
     root.dataset.reducedMotion = String(settings.motion)
     root.dataset.dyslexia = String(settings.dyslexia)
     localStorage.setItem(STORE, JSON.stringify(settings))
+
     const dict = settings.language === 'ru' ? RU : settings.language === 'kk' ? KK : {}
-    let busy = false
+
+    const translateTextNode = (node) => {
+      if (!node || node.nodeType !== Node.TEXT_NODE) return
+      const parent = node.parentElement
+      if (!parent || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(parent.tagName) || parent.closest('[data-no-translate]')) return
+
+      const current = node.nodeValue
+      if (!originalTextNodes.has(node)) originalTextNodes.set(node, current)
+
+      let original = originalTextNodes.get(node)
+      const originalKey = original.trim()
+      const currentKey = current.trim()
+      const isKnownTranslation = currentKey === RU[originalKey] || currentKey === KK[originalKey]
+
+      // React may reuse a text node for new content. Keep that new source text,
+      // but do not mistake one of our own translations for new content.
+      if (currentKey !== originalKey && !isKnownTranslation) {
+        originalTextNodes.set(node, current)
+        original = current
+      }
+
+      const key = original.trim()
+      let nextValue = original
+      if (dict[key]) nextValue = original.replace(key, dict[key])
+
+      // Critical: do not write the same value back. MutationObserver watches
+      // characterData, so redundant writes would repeatedly trigger translation.
+      if (node.nodeValue !== nextValue) node.nodeValue = nextValue
+    }
+
     const translate = (scope) => {
-      if (!scope || busy) return
-      busy = true
+      if (!scope) return
+      if (scope.nodeType === Node.TEXT_NODE) {
+        translateTextNode(scope)
+        return
+      }
+
       const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
       let node
-      while ((node = walker.nextNode())) {
-        const parent = node.parentElement
-        if (!parent || /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION)$/.test(parent.tagName) || parent.closest('[data-no-translate]')) continue
-        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue)
-        const original = originalTextNodes.get(node)
-        const key = original.trim()
-        if (dict[key]) node.nodeValue = original.replace(key, dict[key])
-        else if (settings.language === 'en') node.nodeValue = original
-      }
+      while ((node = walker.nextNode())) translateTextNode(node)
+
       const elements = scope.querySelectorAll ? scope.querySelectorAll('[placeholder],[title],[aria-label]') : []
       elements.forEach((el) => {
         let attrs = originalAttributeValues.get(el)
-        if (!attrs) { attrs = {}; originalAttributeValues.set(el, attrs) }
-        for (const attr of ['placeholder','title','aria-label']) if (el.hasAttribute(attr)) {
-          if (!(attr in attrs)) attrs[attr] = el.getAttribute(attr)
-          const original = attrs[attr]
-          if (dict[original]) el.setAttribute(attr, dict[original])
-          else if (settings.language === 'en') el.setAttribute(attr, original)
+        if (!attrs) {
+          attrs = {}
+          originalAttributeValues.set(el, attrs)
+        }
+
+        for (const attr of ['placeholder', 'title', 'aria-label']) {
+          if (!el.hasAttribute(attr)) continue
+          const current = el.getAttribute(attr)
+          if (!(attr in attrs)) attrs[attr] = current
+
+          let original = attrs[attr]
+          if (current !== original && current !== RU[original] && current !== KK[original]) {
+            attrs[attr] = current
+            original = current
+          }
+
+          const nextValue = dict[original] || (settings.language === 'en' ? original : current)
+          if (current !== nextValue) el.setAttribute(attr, nextValue)
         }
       })
-      busy = false
     }
+
     translate(document.body)
-    const observer = new MutationObserver((records) => records.forEach((r) => {
-      if (r.type === 'childList') r.addedNodes.forEach((n) => n.nodeType === 1 ? translate(n) : n.parentElement && translate(n.parentElement))
-      else if (r.type === 'characterData') translate(r.target.parentElement)
-    }))
-    // Observe only newly inserted elements. Observing characterData here
-    // would see our own translation writes and repeatedly translate forever,
-    // freezing the browser on pages with text-heavy content.
-    observer.observe(document.body, { subtree:true, childList:true })
+
+    const observer = new MutationObserver((records) => {
+      records.forEach((record) => {
+        if (record.type === 'childList') {
+          record.addedNodes.forEach((node) => translate(node))
+        } else if (record.type === 'characterData') {
+          // Process only the changed text node, not its entire parent subtree.
+          translateTextNode(record.target)
+        }
+      })
+    })
+
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true
+    })
+
     return () => observer.disconnect()
   }, [settings])
-  const change = (key, value) => setSettings((s) => ({ ...s, [key]:value }))
+  const change = (key, value) => {
+    setSettings((s) => ({ ...s, [key]: value }))
+    if (key === 'language') {
+      document.documentElement.lang = value
+      window.dispatchEvent(new CustomEvent('besafe-language-change', { detail: value }))
+    }
+  }
   return <div className="preference-tools">
     <select className="language-select" aria-label="Language" value={settings.language} onChange={(e) => change('language', e.target.value)}>
       <option value="en">EN</option><option value="ru">RU</option><option value="kk">ҚАЗ</option>

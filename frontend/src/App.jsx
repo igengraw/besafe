@@ -50,12 +50,13 @@ export default function App() {
   })()
 
   const flush = path === '/map' || path === '/report'
+  const moderatorRoute = path.startsWith('/moderator')
 
   return (
-    <div className="app">
-      <Header path={path} />
+    <div className={moderatorRoute ? 'app app--moderator' : 'app'}>
+      {!moderatorRoute && <Header path={path} />}
       <main id="main-content" tabIndex="-1" className={flush ? 'app-main app-main--flush' : 'app-main'}>{page}</main>
-      {!flush && <Footer />}
+      {!flush && !moderatorRoute && <Footer />}
     </div>
   )
 }

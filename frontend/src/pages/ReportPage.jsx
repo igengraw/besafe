@@ -38,9 +38,14 @@ function dateFromDay(day) {
   return date.toISOString().slice(0, 10)
 }
 
-function prettyDate(iso) {
+function prettyDate(iso, language = 'en') {
   const date = new Date(`${iso}T12:00:00`)
-  return date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' })
+  const locale = language === 'kk' ? 'kk-KZ' : language === 'ru' ? 'ru-RU' : 'en-GB'
+  return new Intl.DateTimeFormat(locale, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'long',
+  }).format(date)
 }
 
 function readDraft() {
@@ -66,6 +71,12 @@ function saveDraft(draft) {
 }
 
 export default function ReportPage({ initialArea }) {
+  const [uiLanguage, setUiLanguage] = useState(() => document.documentElement.lang || 'en')
+  useEffect(() => {
+    const onLanguageChange = (event) => setUiLanguage(event.detail || document.documentElement.lang || 'en')
+    window.addEventListener('besafe-language-change', onLanguageChange)
+    return () => window.removeEventListener('besafe-language-change', onLanguageChange)
+  }, [])
   const [restored] = useState(() => readDraft())
   const [step, setStep] = useState(restored?.step ?? 0)
   const [values, setValues] = useState(() => {
@@ -383,7 +394,7 @@ async function submit() {
                       onClick={() => update('day', option.id)}
                     >
                       <strong>{option.title}</strong>
-                      <span>{prettyDate(dateFromDay(option.id))}</span>
+                      <span>{prettyDate(dateFromDay(option.id), uiLanguage)}</span>
                     </button>
                   ))}
                 </div>

@@ -34,6 +34,8 @@ export default function MapPage() {
   const [period, setPeriod] = useState('6m')
   const [heatmap, setHeatmap] = useState(true)
   const [selectedId, setSelectedId] = useState(null)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [districtDetailsOpen, setDistrictDetailsOpen] = useState(false)
 
   const containerRef = useRef(null)
   const mapRef = useRef(null)
@@ -99,6 +101,13 @@ export default function MapPage() {
   }, [])
 
   useEffect(() => {
+    const map = mapRef.current
+    if (!map) return
+    const timer = window.setTimeout(() => map.invalidateSize({ animate: false }), 260)
+    return () => window.clearTimeout(timer)
+  }, [filtersOpen])
+
+  useEffect(() => {
     const layer = reportLayerRef.current
     if (!layer) return
     layer.clearLayers()
@@ -136,12 +145,52 @@ export default function MapPage() {
     setCategory(null)
     setTime(null)
     setPeriod('6m')
+    setHeatmap(true)
+    setSelectedId(null)
+    setFiltersOpen(false)
   }
 
   return (
     <div className="map-page">
-      <aside className="map-sidebar">
-        <h1>Filters</h1>
+      <button
+        type="button"
+        className="map-mobile-filter-trigger"
+        aria-expanded={filtersOpen}
+        aria-controls="map-filter-panel"
+        onClick={() => setFiltersOpen(true)}
+      >
+        <span className="map-filter-trigger-icon" aria-hidden="true">☰</span>
+        <span>Filters</span>
+        {(category || time || period !== '6m' || !heatmap) && (
+          <span className="map-filter-active-dot" aria-label="Filters active" />
+        )}
+      </button>
+
+      {filtersOpen && (
+        <button
+          type="button"
+          className="map-filter-backdrop"
+          aria-label="Close filters"
+          onClick={() => setFiltersOpen(false)}
+        />
+      )}
+
+      <aside
+        id="map-filter-panel"
+        className={`map-sidebar${filtersOpen ? ' is-open' : ''}`}
+        aria-label="Map filters"
+      >
+        <div className="map-sidebar-heading">
+          <h1>Filters</h1>
+          <button
+            type="button"
+            className="map-filter-close"
+            aria-label="Close filters"
+            onClick={() => setFiltersOpen(false)}
+          >
+            ×
+          </button>
+        </div>
 
         <div className="filter-group">
           <p className="filter-label">Incident type</p>
@@ -207,17 +256,37 @@ export default function MapPage() {
             </span>
           </label>
         </div>
+
+        <div className="map-filter-actions">
+          <button type="button" className="btn btn-secondary btn-block" onClick={clearFilters}>
+            <span aria-hidden="true">↺</span> Reset filters
+          </button>
+        </div>
       </aside>
 
       <div className="map-canvas">
         <div ref={containerRef} className="leaflet-host" />
 
         {!loading && !error && selected && (
-          <aside className="district-card">
-            <h2>{selected.district.name}</h2>
-            <p className="sub">
-              {selected.district.note} · last {periodLabel}
-            </p>
+          <aside className={`district-card${districtDetailsOpen ? ' is-expanded' : ''}`}>
+            <div className="district-card-compact-row">
+              <div className="district-card-heading-copy">
+                <h2>{selected.district.name}</h2>
+                <p className="district-card-compact-meta">{selected.total} reports · {peak ? SHORT_TIME[peak] + ' peak' : 'no peak time'}</p>
+              </div>
+              <button
+                type="button"
+                className="district-details-toggle"
+                aria-expanded={districtDetailsOpen}
+                onClick={() => setDistrictDetailsOpen((open) => !open)}
+              >
+                {districtDetailsOpen ? 'Less' : 'Details'}
+              </button>
+            </div>
+            <div className="district-card-details">
+              <p className="sub">
+                {selected.district.note} · last {periodLabel}
+              </p>
 
             <div className="district-metrics">
               <div className="metric">
@@ -246,7 +315,8 @@ export default function MapPage() {
               })}
             </div>
 
-            <a className="btn btn-primary btn-block" href={`#/report?area=${selected.district.id}`}>
+            </div>
+            <a className="btn btn-primary btn-block district-report-link" href={`#/report?area=${selected.district.id}`}>
               Report in this area
             </a>
           </aside>
