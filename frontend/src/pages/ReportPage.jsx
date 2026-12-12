@@ -3,6 +3,7 @@ import { createReport } from '../api/reports'
 import { AREAS, DISTRICTS, areaById } from '../data/districts'
 import { CATEGORY_OPTIONS, WHO_OPTIONS, TIME_OPTIONS, DAY_OPTIONS } from '../options'
 import TurnstileWidget from '../TurnstileWidget'
+import ReportAIHelper from '../ai/ReportAIHelper'
 
 const DRAFT_KEY = 'besafe:report-draft'
 
@@ -458,6 +459,11 @@ async function submit() {
                 <p className="map-note">
                   {values.description.length} / 1000 characters
                 </p>
+                <ReportAIHelper
+                  description={values.description}
+                  language={uiLanguage}
+                  onApply={(suggestion) => update('description', suggestion.slice(0, 1000))}
+                />
 
                 {phoneWarning && (
                   <div className="warning" role="alert">

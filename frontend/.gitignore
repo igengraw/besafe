@@ -22,21 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Dependencies
-node_modules/
-
-# Environment secrets
-.env
-.env.*
-!.env.example
-!.env.*.example
-
-# Build outputs
-dist/
-build/
-coverage/
-
-# Local system files
-.DS_Store
-Thumbs.db

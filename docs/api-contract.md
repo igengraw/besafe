@@ -71,3 +71,20 @@ The source of truth for allowed values is
 |---|---|---|
 | 5 | `createReport(report, captchaToken)` | Edge Function `submit-report`: checks the captcha, validates, saves. Direct insert is closed |
 | 8 | Moderator functions | Supabase Auth login, approve and reject reports |
+
+
+## AI endpoints
+
+| Frontend API | Supabase Edge Function | Access |
+|---|---|---|
+| `askBeSafe(message, language)` | `ai-assistant` | Public |
+| `improveReportDescription(description, language)` | `ai-assistant` (`mode=report_assist`) | Public, optional |
+| `analyzeReport(reportId)` | `ai-moderator-copilot` (`action=analyze`) | Authenticated moderator only |
+| `askModeratorCopilot(question, language)` | `ai-moderator-copilot` (`action=insights`) | Authenticated moderator only |
+
+The moderator function independently verifies the Supabase JWT and the user's membership
+in `public.moderators`. It does not trust a role supplied by the browser.
+
+The AI analysis migration adds `ai_report_analyses`. It does not create a public chat-history
+table. Analysis writes are performed by the server-side service role; moderators may read
+analyses under RLS. Human moderation continues through the existing `moderate_report` RPC.

@@ -115,3 +115,43 @@ Open the address shown in the terminal (usually http://localhost:5173).
 ## Disclaimer
 
 BeSafe does not replace contacting the police or support services.
+
+
+## AI integration (User AI: full · Moderator AI: copilot · Privacy: minimal)
+
+The AI layer is additive. Existing report submission, Turnstile verification, map visibility,
+moderator authentication, moderation RPCs and public statistics remain the source of truth.
+
+### Features
+- Public BeSafe AI chat in English, Russian and Kazakh.
+- Optional AI writing assistance in the final report-description step.
+- Moderator Copilot for summaries, privacy flags and human-review suggestions.
+- Moderator-only aggregate Q&A using currently available moderation data.
+- Public chat is not persisted. Report submissions do not depend on AI availability.
+
+### Setup
+1. Apply `supabase/migrations/20261214000000_ai_foundation.sql` after the existing reports and moderator migrations.
+2. Set Edge Function secrets (never in frontend `.env.local`):
+   ```bash
+   supabase secrets set OPENAI_API_KEY=YOUR_OPENAI_API_KEY
+   supabase secrets set OPENAI_MODEL=gpt-4.1-mini
+   supabase secrets set AI_ALLOWED_ORIGIN=https://YOUR-FRONTEND-DOMAIN
+   supabase secrets set SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+   supabase secrets set SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_KEY
+   supabase secrets set SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+   ```
+3. Deploy:
+   ```bash
+   supabase functions deploy ai-assistant
+   supabase functions deploy ai-moderator-copilot
+   ```
+4. Keep the existing frontend Supabase URL and publishable key configuration unchanged.
+
+### Privacy and human oversight
+- AI requests are proxied through Supabase Edge Functions; provider keys are never sent to browsers.
+- Email-like strings, phone-number-like strings and common address patterns are redacted before AI calls.
+- Do not send exact coordinates, auth tokens or names to the model.
+- AI output is advisory only. It cannot approve, reject, publish, or delete reports.
+- Public chat history is held only in browser memory and is not stored in the database.
+- Review the AI provider's data-processing and retention terms before production use.
+- Configure `AI_ALLOWED_ORIGIN` to the production frontend origin. The default `*` is for development only.

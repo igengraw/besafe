@@ -14,6 +14,8 @@ import StatsPage from './pages/StatsPage'
 import ModeratorLogin from './pages/ModeratorLogin'
 import ModeratorRegister from './pages/ModeratorRegister'
 import ModeratorDashboard from './pages/ModeratorDashboard'
+import AIChatWidget from './ai/AIChatWidget'
+import './ai/ai.css'
 
 export default function App() {
   const { path, params } = useRoute()
@@ -57,6 +59,7 @@ export default function App() {
       {!moderatorRoute && <Header path={path} />}
       <main id="main-content" tabIndex="-1" className={flush ? 'app-main app-main--flush' : 'app-main'}>{page}</main>
       {!flush && !moderatorRoute && <Footer />}
+      {!moderatorRoute && <AIChatWidget />}
     </div>
   )
 }
