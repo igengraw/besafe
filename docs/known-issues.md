@@ -7,6 +7,8 @@ Found while reading the code on 13 December 2026. When you fix an issue, remove 
 | Issue | Consequence | What to do |
 |---|---|---|
 | The form promises a "100–300 metres" shift inside the district and says the point can "never" be traced | The database shifts by 200–300 m, and the point can land in a neighbouring district. The promise is inaccurate | Correct the text in `ReportPage.jsx` and the translations |
+| The chat sometimes gives odd or inaccurate advice | In a live test it told a scared user to keep the door open for half an hour | Try a stronger model through `GROQ_MODEL` and retest difficult messages |
+| The chat stops answering under load | In a test, the fifth request in a row and the ones after it failed, probably because of the Groq per-minute limit | Check the limits in Groq and raise them if needed |
 | The chat has no rate limit | Anyone can use up the Groq quota | Add a limit or a captcha |
 
 ## Bugs

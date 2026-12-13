@@ -4,7 +4,7 @@ The model runs on [Groq](https://console.groq.com). The key is kept only on the 
 
 | Feature | For | Temperature | Files |
 |---|---|---|---|
-| BeSafe AI chat | everyone | 0.6 | `ai/AIChatWidget.jsx`, `functions/ai-assistant` |
+| BeSafe AI chat | everyone | 0.4 | `ai/AIChatWidget.jsx`, `functions/ai-assistant` |
 | Description help | everyone | 0.3 | `ai/ReportAIHelper.jsx`, `functions/ai-assistant` |
 | Report analysis | moderators | 0.1 | `ai/ReportAIAnalysis.jsx`, `functions/ai-moderator-copilot` |
 | Questions about the data | moderators | 0.1 | `ai/ModeratorAssistant.jsx`, `functions/ai-moderator-copilot` |

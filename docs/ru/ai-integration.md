@@ -4,7 +4,7 @@
 
 | Где | Для кого | Температура | Файлы |
 |---|---|---|---|
-| Чат BeSafe AI | все | 0.6 | `ai/AIChatWidget.jsx`, `functions/ai-assistant` |
+| Чат BeSafe AI | все | 0.4 | `ai/AIChatWidget.jsx`, `functions/ai-assistant` |
 | Помощь с описанием | все | 0.3 | `ai/ReportAIHelper.jsx`, `functions/ai-assistant` |
 | Анализ сообщения | модератор | 0.1 | `ai/ReportAIAnalysis.jsx`, `functions/ai-moderator-copilot` |
 | Вопросы по данным | модератор | 0.1 | `ai/ModeratorAssistant.jsx`, `functions/ai-moderator-copilot` |
