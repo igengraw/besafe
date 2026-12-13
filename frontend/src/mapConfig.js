@@ -25,9 +25,9 @@ export const TILE_OPTIONS = cartoKey
 // Single report dot. Locations are already shifted by the database.
 export const DOT_STYLE = {
   radius: 7,
-  color: '#303A2E',
+  color: '#4D5145',
   weight: 2,
-  fillColor: '#E77D43',
+  fillColor: '#E7AE86',
   fillOpacity: 0.95,
   className: 'report-dot',
 }
@@ -36,7 +36,7 @@ export const DOT_STYLE = {
 export const HEAT_STYLE = {
   radius: 34,
   stroke: false,
-  fillColor: '#E77D43',
+  fillColor: '#E7AE86',
   fillOpacity: 0.28,
   className: 'report-heat',
 }

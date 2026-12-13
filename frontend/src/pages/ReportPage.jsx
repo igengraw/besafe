@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createReport } from '../api/reports'
-import { AREAS, DISTRICTS, areaById } from '../data/districts'
+import PickerMap from '../PickerMap'
 import { CATEGORY_OPTIONS, WHO_OPTIONS, TIME_OPTIONS, DAY_OPTIONS } from '../options'
 import TurnstileWidget from '../TurnstileWidget'
 
@@ -65,17 +65,17 @@ function saveDraft(draft) {
   }
 }
 
-export default function ReportPage({ initialArea }) {
+export default function ReportPage() {
   const [restored] = useState(() => readDraft())
-  const [step, setStep] = useState(restored?.step ?? 0)
-  const [values, setValues] = useState(() => {
-    const base = restored?.values ?? EMPTY
-    if (initialArea && areaById(initialArea)) return { ...base, area: initialArea }
-    return base
-  })
+  const [step, setStep] = useState(0)
+  const [values, setValues] = useState(() => ({
+    ...EMPTY,
+    ...(restored?.values || {}),
+  }))
   const [status, setStatus] = useState('wizard') // wizard | sending | success | error
   const [error, setError] = useState('')
   const [phoneWarning, setPhoneWarning] = useState(false)
+  const [position, setPosition] = useState(null)
   const [captchaToken, setCaptchaToken] = useState(null)
   const [captchaKey, setCaptchaKey] = useState(0)
 
@@ -83,7 +83,6 @@ export default function ReportPage({ initialArea }) {
     if (status === 'wizard') saveDraft({ step, values })
   }, [step, values, status])
 
-  const area = areaById(values.area)
   const category = CATEGORY_OPTIONS.find((option) => option.value === values.category)
   const time = TIME_OPTIONS.find((option) => option.value === values.time_of_day)
   const day = DAY_OPTIONS.find((option) => option.id === values.day)
@@ -91,7 +90,7 @@ export default function ReportPage({ initialArea }) {
   const incidentDate = dateFromDay(values.day)
 
   const canContinue = [
-    Boolean(values.area),
+    Boolean(position),
     Boolean(values.category),
     Boolean(values.time_of_day),
     Boolean(values.who),
@@ -135,6 +134,7 @@ export default function ReportPage({ initialArea }) {
       // ignore
     }
     setValues(EMPTY)
+    setPosition(null)
     setStep(0)
     setError('')
     setPhoneWarning(false)
@@ -144,15 +144,15 @@ export default function ReportPage({ initialArea }) {
   }
 
 async function submit() {
-  if (!area || !values.category || !captchaToken) return
+  if (!position || !values.category) return
 
   setStatus('sending')
   setError('')
 
   try {
     await createReport({
-      lat: area.center[0],
-      lng: area.center[1],
+      lat: position.lat,
+      lng: position.lng,
       category: values.category,
       who: who?.value ?? null,
       context: null,
@@ -198,7 +198,9 @@ async function submit() {
           <div className="draft-card">
             <p className="field-label">Saved draft</p>
             <ul className="check-list">
-              <li>{area ? area.name : 'Area not chosen'}</li>
+              <li>
+                {position ? 'Incident location selected' : 'Location not selected'}
+              </li>
               <li>{category ? category.title : 'Incident type not chosen'}</li>
               <li>
                 {time ? time.title : 'Time not chosen'}
@@ -252,51 +254,29 @@ async function submit() {
           {step === 0 && (
             <>
               <h1>Where did it happen?</h1>
-              <p className="report-lead">
-                Choose a district or the area you know best. We never ask for a street or an
-                exact address.
-              </p>
-              <div className="report-body">
-                <div className="area-picker">
-                  <div className="area-map" role="group" aria-label="Area map">
-                    {AREAS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className={values.area === item.id ? 'area-tile is-selected' : 'area-tile'}
-                        aria-pressed={values.area === item.id}
-                        onClick={() => update('area', item.id)}
-                      >
-                        {item.name}
-                      </button>
-                    ))}
-                  </div>
 
-                  <div className="area-list" role="radiogroup" aria-label="Districts">
-                    {DISTRICTS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={values.area === item.id}
-                        className={
-                          values.area === item.id ? 'area-option is-selected' : 'area-option'
-                        }
-                        onClick={() => update('area', item.id)}
-                      >
-                        <span className="area-radio" aria-hidden="true" />
-                        <span>
-                          {item.name}
-                          <small>{item.note}</small>
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              <p className="report-lead">
+                Select the location on the map. You can click anywhere
+                or drag the marker to adjust the position.
+                We never ask for your exact address.
+              </p>
+
+              <div className="report-body">
+                <PickerMap
+                  onChange={setPosition}
+                  initialPosition={position}
+                />
+
+                <p className="map-note" role="status">
+                  {position
+                    ? 'Location selected. You can still move the marker.'
+                    : 'Click on the map to select the incident location.'}
+                </p>
 
                 <p className="info-strip">
-                  The saved point is moved by 100–300 metres inside the district, so it can
-                  never be traced back to you.
+                  Your selected location is shifted by 200–300 metres
+                  before being stored. The original coordinates are
+                  not retained in the database.
                 </p>
               </div>
             </>
@@ -461,7 +441,9 @@ async function submit() {
                 )}
 
                 <div className="summary-row">
-                  {area && <span className="summary-chip">{area.name}</span>}
+                  {position && (
+                    <span className="summary-chip">Location selected</span>
+                  )}
                   {category && <span className="summary-chip">{category.title}</span>}
                   {time && (
                     <span className="summary-chip">

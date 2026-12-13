@@ -1,15 +1,20 @@
+
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { CENTER, TILE_URL, TILE_OPTIONS } from './mapConfig'
 
-// Click the map to place a pin, then drag it to adjust.
-// onChange receives { lat, lng } and must be a stable function (e.g. a setState).
-export default function PickerMap({ onChange }) {
+export default function PickerMap({
+  onChange,
+  initialPosition = null,
+}) {
   const containerRef = useRef(null)
+  const initialPositionRef = useRef(initialPosition)
 
   useEffect(() => {
     const map = L.map(containerRef.current).setView(CENTER, 12)
+    console.log('[PickerMap] Map initialized')
+
     L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map)
 
     const icon = L.divIcon({
@@ -18,24 +23,65 @@ export default function PickerMap({ onChange }) {
       iconSize: [28, 28],
       iconAnchor: [14, 28],
     })
+
     let marker = null
 
     function place(latlng) {
       if (!marker) {
-        marker = L.marker(latlng, { icon, draggable: true }).addTo(map)
+        marker = L.marker(latlng, {
+          icon,
+          draggable: true,
+        }).addTo(map)
+
         marker.on('dragend', () => {
-          const p = marker.getLatLng()
-          onChange({ lat: p.lat, lng: p.lng })
+          const point = marker.getLatLng()
+
+          onChange({
+            lat: point.lat,
+            lng: point.lng,
+          })
         })
       } else {
         marker.setLatLng(latlng)
       }
-      onChange({ lat: latlng.lat, lng: latlng.lng })
+
+      onChange({
+        lat: latlng.lat,
+        lng: latlng.lng,
+      })
     }
 
-    map.on('click', (e) => place(e.latlng))
-    return () => map.remove()
+    // Restore the selected point when returning to this step.
+    const initial = initialPositionRef.current
+
+    if (
+      initial &&
+      Number.isFinite(initial.lat) &&
+      Number.isFinite(initial.lng)
+    ) {
+      place([initial.lat, initial.lng])
+      map.setView([initial.lat, initial.lng], 15)
+    }
+
+    // Click to select or move the pin.
+    map.on('click', (event) => {
+      console.log('[PickerMap] Click detected:', event.latlng)
+      place(event.latlng)
+    })
+
+    console.log('[PickerMap] Map initialized')
+
+    return () => {
+      map.remove()
+    }
   }, [onChange])
 
-  return <div ref={containerRef} className="map picker" />
+  return (
+    <div
+      ref={containerRef}
+      className="map picker"
+      role="application"
+      aria-label="Select the incident location on the map"
+    />
+  )
 }

@@ -98,19 +98,10 @@ Open the address shown in the terminal (usually http://localhost:5173).
 - [x] 2. React app connected to Supabase
 - [x] 3. Map with markers
 - [x] 4. Report form with draggable pin
-- [ ] 5. Captcha through an Edge Function, close direct inserts
-- [ ] 6. Statistics page and home page numbers
-- [ ] 7. English, Russian and Kazakh
-- [ ] 8. Moderator login and approval panel
-
-## Team
-
-| Member | Role |
-|---|---|
-| [Name 1] | Project manager and researcher |
-| [Name 2] | Frontend and UI/UX |
-| [Name 3] | Backend and database |
-| [Name 4] | QA and data analysis |
+- [x] 5. Captcha through an Edge Function, close direct inserts
+- [x] 6. Statistics page and home page numbers
+- [x] 7. English, Russian and Kazakh
+- [x] 8. Moderator login and approval panel
 
 ## Disclaimer
 

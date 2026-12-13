@@ -1,6 +1,6 @@
 /* ============================================================
    Besafe design system
-   Palette: #E77D43 #E8D8C4 #FFF8EF #E77D43 #B7C3AA #303A2E
+   Palette: #E7AE86 #E8D8C4 #FFF8EF #E7AE86 #B7C3AA #4D5145
    ============================================================ */
 
 :root {
@@ -11,21 +11,21 @@
   --line: #E8D8C4;
   --line-strong: #B7C3AA;
 
-  --ink: #303A2E;
-  --ink-soft: #303A2E;
-  --muted: #303A2E;
+  --ink: #4D5145;
+  --ink-soft: #4D5145;
+  --muted: #4D5145;
 
-  --slate: #303A2E;
-  --slate-deep: #303A2E;
+  --slate: #4D5145;
+  --slate-deep: #4D5145;
   --teal: #B7C3AA;
-  --pink: #E77D43;
-  --pink-ink: #303A2E;
+  --pink: #E7AE86;
+  --pink-ink: #4D5145;
   --warm: #E8D8C4;
-  --danger: #303A2E;
+  --danger: #4D5145;
 
   --radius: 18px;
   --radius-lg: 26px;
-  --shadow: 0 20px 50px rgba(48, 58, 46, 0.10);
+  --shadow: 0 20px 50px rgba(77, 81, 69, 0.10);
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
@@ -236,7 +236,7 @@ ul {
 }
 
 .btn-quiet:hover {
-  background: #E77D43;
+  background: #E7AE86;
 }
 
 .btn-block {
@@ -331,7 +331,7 @@ ul {
   min-height: 520px;
   border-radius: 30px;
   overflow: hidden;
-  background: #303A2E;
+  background: #4D5145;
   box-shadow: var(--shadow);
 }
 
@@ -395,7 +395,7 @@ ul {
   border-radius: 999px;
   padding: 12px 20px;
   font-size: 13px;
-  box-shadow: 0 12px 30px rgba(48, 58, 46, 0.2);
+  box-shadow: 0 12px 30px rgba(77, 81, 69, 0.2);
 }
 
 .step-grid {
@@ -838,7 +838,7 @@ ul {
 .map-canvas {
   position: relative;
   min-height: 640px;
-  background: #303A2E;
+  background: #4D5145;
 }
 
 .leaflet-host {
@@ -849,7 +849,7 @@ ul {
 .map-canvas .leaflet-container {
   height: 100%;
   width: 100%;
-  background: #303A2E;
+  background: #4D5145;
   font-family: var(--font);
 }
 
@@ -869,7 +869,7 @@ ul {
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(48, 58, 46, 0.28);
+  box-shadow: 0 10px 24px rgba(77, 81, 69, 0.28);
 }
 
 .district-label::before {
@@ -885,7 +885,7 @@ ul {
   background: var(--surface);
   border-radius: 22px;
   padding: 26px;
-  box-shadow: 0 24px 60px rgba(48, 58, 46, 0.2);
+  box-shadow: 0 24px 60px rgba(77, 81, 69, 0.2);
 }
 
 .district-card h2 {
@@ -973,7 +973,7 @@ ul {
   z-index: 600;
   display: grid;
   place-items: center;
-  background: rgba(48, 58, 46, 0.35);
+  background: rgba(77, 81, 69, 0.35);
 }
 
 .map-empty-card {
@@ -1195,7 +1195,7 @@ ul {
 }
 
 .area-map {
-  background: #303A2E;
+  background: #4D5145;
   border-radius: 18px;
   padding: 18px;
   display: grid;
@@ -1394,7 +1394,7 @@ ul {
   justify-content: space-between;
   gap: 16px;
   background: var(--pink);
-  color: #303A2E;
+  color: #4D5145;
   border-radius: 12px;
   padding: 14px 16px;
   font-size: 13.5px;
@@ -1403,7 +1403,7 @@ ul {
 
 .warning button {
   flex: none;
-  background: #303A2E;
+  background: #4D5145;
   color: #FFF8EF;
   border: 0;
   border-radius: 10px;
@@ -1632,7 +1632,7 @@ ul {
   align-items: center;
   justify-content: space-between;
   background: var(--pink);
-  color: #303A2E;
+  color: #4D5145;
   border-radius: 18px;
   padding: 20px 30px;
   margin-top: 18px;
@@ -1749,7 +1749,7 @@ ul {
   background: var(--surface);
   color: var(--ink);
   border-radius: 14px;
-  box-shadow: 0 16px 40px rgba(48, 58, 46, 0.25);
+  box-shadow: 0 16px 40px rgba(77, 81, 69, 0.25);
 }
 
 .leaflet-popup-content {
@@ -1759,7 +1759,7 @@ ul {
 }
 
 .leaflet-control-attribution {
-  background: rgba(48, 58, 46, 0.65) !important;
+  background: rgba(77, 81, 69, 0.65) !important;
   color: #E8D8C4 !important;
   font-size: 10px;
 }
@@ -2356,4 +2356,54 @@ ul {
   .moderator-invite-result .btn {
     width: 100%;
   }
+}
+
+/* Incident location picker */
+
+.map.picker {
+  width: 100%;
+  height: 420px;
+  min-height: 320px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  z-index: 0;
+}
+
+@media (max-width: 600px) {
+  .map.picker {
+    height: 350px;
+  }
+}
+
+/* Location picker marker */
+
+.pin {
+  background: transparent;
+  border: none;
+}
+
+.pin span {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  background: #E7AE86;
+  border: 3px solid #FFF8EF;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 8px rgba(77, 81, 69, 0.4);
+}
+
+.pin span::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: 4px;
+  top: 4px;
+  border-radius: 50%;
+  background: #FFF8EF;
 }
