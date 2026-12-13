@@ -1,42 +1,74 @@
-# API contract: frontend and backend
+# API contract
 
-The frontend talks to the backend only through `frontend/src/api/`.
-Components never import Supabase directly. If the backend changes, update this
-file first, then the matching function in `src/api/`.
+This file describes how the frontend talks to the server. When you change a request or response, update this file first, then the code on both sides.
 
-## Available now
+## Summary
 
-| Frontend function | Backend | Notes |
+| Frontend function | What it calls | Access |
 |---|---|---|
-| `getApprovedReports()` | `reports` table, `select` | Returns only `status = 'approved'` (enforced by Row Level Security). Columns: `id, lat, lng, category, who, context, time_of_day, incident_date` |
-| `createReport(report)` | `reports` table, `insert` | Temporary direct insert. Replaced by an Edge Function in step 5 |
-| `getStats({ from, to })` | SQL function `get_stats(p_from, p_to)` via `rpc` | Aggregate counts of approved reports only. Step 6 |
+| `getApprovedReports()` | reads `reports` | everyone |
+| `createReport(report, captchaToken)` | `submit-report` | everyone, with a captcha |
+| `getStats({ from, to })` | RPC `get_stats` | everyone |
+| `askBeSafe(message, language, history)` | `ai-assistant` | everyone |
+| `improveReportDescription(description, language)` | `ai-assistant`, `report_assist` mode | everyone |
+| `getPendingReports()` | reads `reports` | moderator |
+| `moderateReport(id, action, reason)` | RPC `moderate_report` | moderator |
+| `getModerationHistory()` | reads the last 50 rows of `moderation_log` | moderator |
+| `analyzeReport(reportId)` | `ai-moderator-copilot`, `analyze` | moderator |
+| `askModeratorCopilot(question, language)` | `ai-moderator-copilot`, `insights` | moderator |
+| `getModeratorRole()` | reads `moderators` | signed-in user |
+| `activateModerator(code)` | `redeem-moderator-invite` | signed-in user |
+| `createModeratorInvite()` | `create-moderator-invite` | administrator |
 
-### `createReport` input
+Functions are available at `https://PROJECT.supabase.co/functions/v1/NAME`. They all accept `POST` with JSON and answer other methods with `405`. On an error, the response has an `error` field with a message in English.
 
-| Field | Required | Allowed values |
-|---|---|---|
-| `lat`, `lng` | yes | Numbers. The backend shifts them by 100-300 m before saving |
-| `category` | yes | `harassment, stalking, threat, physical, emotional, drink_spiking, sexual_violence, unsafe, other` |
-| `who` | no | `known, unknown` |
-| `context` | no | `home, public_space, transport, workplace, school_university, leisure_nightlife, relationship, online, medical, other` |
-| `motivation` | no | `misogyny, queerphobia, transphobia, racism, ableism, ageism, abuse_of_power, personal_conflict, none, other` |
-| `time_of_day` | no | `morning, afternoon, evening, night` |
-| `incident_date` | no | `YYYY-MM-DD`, not later than tomorrow |
-| `description` | no | Up to 1000 characters |
-| `lang` | no | `en, ru, kk` |
+## Reading approved reports
 
-The source of truth for allowed values is
-`supabase/migrations/20260101000000_init_reports.sql`.
+`getApprovedReports()` requests `id, lat, lng, category, who, context, time_of_day, incident_date`, newest first. The site does not request the description.
 
-### `getStats` input
+## `submit-report`
 
-| Field | Required | Notes |
-|---|---|---|
-| `from` | no | `YYYY-MM-DD`, inclusive. `null` means all time |
-| `to` | no | `YYYY-MM-DD`, inclusive. `null` means up to today |
+```json
+{
+  "report": {
+    "lat": 43.238,
+    "lng": 76.945,
+    "category": "harassment",
+    "who": "unknown",
+    "time_of_day": "evening",
+    "incident_date": "2026-12-10",
+    "description": "Text up to 1000 characters",
+    "lang": "ru"
+  },
+  "captchaToken": "Turnstile token"
+}
+```
 
-### `getStats` output
+`lat`, `lng`, `category` and `captchaToken` are required. Response: `{ "ok": true }`.
+
+### Allowed values
+
+| Field | Values |
+|---|---|
+| `category` | `harassment, stalking, threat, physical, emotional, drink_spiking, sexual_violence, unsafe, other` |
+| `who` | `known, unknown` |
+| `context` | `home, public_space, transport, workplace, school_university, leisure_nightlife, relationship, online, medical, other` |
+| `motivation` | `misogyny, queerphobia, transphobia, racism, ableism, ageism, abuse_of_power, personal_conflict, none, other` |
+| `time_of_day` | `morning, afternoon, evening, night` |
+| `lang` | `en, ru, kk` |
+| `incident_date` | `YYYY-MM-DD` |
+
+The report form shows the code `unsafe` as "Online".
+
+| Code | Reason |
+|---|---|
+| `400` | Invalid JSON, missing captcha or an invalid field |
+| `403` | Captcha failed |
+| `500` | The report could not be saved, or the function is not configured |
+
+## `get_stats`
+
+Input: `p_from` and `p_to` as `YYYY-MM-DD` or `null`.
 
 ```json
 {
@@ -51,40 +83,80 @@ The source of truth for allowed values is
 }
 ```
 
-- `recent` always covers all approved reports and ignores `from` / `to`. It is
-  used for the numbers on the home page.
-- Only counts are returned. No descriptions, coordinates or individual reports.
-- If the step 6 migration is not applied yet, `getStats` falls back to counting
-  approved reports in the browser and sets `source: "client"`. With the migration
-  applied, `source` is `"rpc"`.
+The frontend function `getStats` adds a `source` field: `rpc` or `client`. The second means the database function is missing and the numbers were counted in the browser.
 
-### What the backend enforces (the frontend cannot change it)
+## `ai-assistant`
 
-- `status` is always set to `pending`
-- Coordinates are randomly shifted and the original is never stored
-- Only the day of creation is stored, not the exact time
-- Public users cannot read pending or rejected reports, or update or delete anything
+**Chat**
 
-## Planned
+```json
+{
+  "message": "I am scared to go home",
+  "language": "en",
+  "history": [
+    { "role": "user", "content": "A man followed me" },
+    { "role": "assistant", "content": "..." }
+  ]
+}
+```
 
-| Step | Frontend function | Backend |
-|---|---|---|
-| 5 | `createReport(report, captchaToken)` | Edge Function `submit-report`: checks the captcha, validates, saves. Direct insert is closed |
-| 8 | Moderator functions | Supabase Auth login, approve and reject reports |
+Response: `{ "ok": true, "reply": "..." }`.
 
+- `message`: 1–2000 characters.
+- `language`: `en`, `ru` or `kk`; any other value becomes `en`.
+- `history`: optional. The server keeps the last 10 messages with the roles `user` and `assistant`, drops everything else and cuts each one to 2000 characters.
 
-## AI endpoints
+**Description help:** `{ "mode": "report_assist", "message": "...", "language": "en" }`. Response: `{ "ok": true, "suggestion": "..." }`. History is not used in this mode.
 
-| Frontend API | Supabase Edge Function | Access |
-|---|---|---|
-| `askBeSafe(message, language)` | `ai-assistant` | Public |
-| `improveReportDescription(description, language)` | `ai-assistant` (`mode=report_assist`) | Public, optional |
-| `analyzeReport(reportId)` | `ai-moderator-copilot` (`action=analyze`) | Authenticated moderator only |
-| `askModeratorCopilot(question, language)` | `ai-moderator-copilot` (`action=insights`) | Authenticated moderator only |
+| Code | Reason |
+|---|---|
+| `400` | The message is empty or too long |
+| `503` | The model is unavailable or not configured, or the request is malformed |
 
-The moderator function independently verifies the Supabase JWT and the user's membership
-in `public.moderators`. It does not trust a role supplied by the browser.
+## `ai-moderator-copilot`
 
-The AI analysis migration adds `ai_report_analyses`. It does not create a public chat-history
-table. Analysis writes are performed by the server-side service role; moderators may read
-analyses under RLS. Human moderation continues through the existing `moderate_report` RPC.
+Requires the `Authorization: Bearer TOKEN` header. The function itself checks the session and that the user is in `moderators`.
+
+**Report analysis:** `{ "action": "analyze", "reportId": "UUID" }`, for `pending` reports only.
+
+```json
+{
+  "ok": true,
+  "analysisId": "UUID",
+  "analysis": {
+    "summary": "...",
+    "privacy_flags": [],
+    "review_flags": [],
+    "suggested_next_step": "...",
+    "related_report_ids": []
+  }
+}
+```
+
+`related_report_ids` is currently always empty. The analysis is in English.
+
+**Question about the data:** `{ "action": "insights", "question": "...", "language": "en" }`, with a question of up to 600 characters. Response: `{ "ok": true, "answer": "Markdown text" }`.
+
+| Code | Reason |
+|---|---|
+| `400` | Invalid ID, question or action |
+| `401` / `403` | Not signed in / not a moderator |
+| `404` | Report not found |
+| `409` | A decision on the report was already made |
+| `503` | The AI or the database is unavailable |
+
+## `create-moderator-invite`
+
+Body: `{}`. Requires an administrator's session.
+
+```json
+{ "ok": true, "invitationCode": "BESAFE-...", "expiresAt": "2026-12-14T10:00:00.000Z", "expiresInHours": 24 }
+```
+
+The code is returned only once. Errors: `401`, `403` (not an administrator), `500`.
+
+## `redeem-moderator-invite`
+
+Body: `{ "invitationCode": "BESAFE-..." }`, requires a session. Response: `{ "ok": true, "role": "moderator" }`.
+
+Errors: `400` (the code is invalid, expired or used, or the person is already a moderator), `401`, `500`.

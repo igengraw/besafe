@@ -59,16 +59,19 @@ function readDraft() {
     const parsed = JSON.parse(raw)
     return {
       step: Number.isInteger(parsed?.step) ? parsed.step : 0,
-      values: { ...EMPTY, ...(parsed?.values || {}) },
+      // Older versions saved the description too: never bring it back.
+      values: { ...EMPTY, ...(parsed?.values || {}), description: '' },
     }
   } catch {
     return null
   }
 }
 
-function saveDraft(draft) {
+// The description is never written to the device: someone else, including an
+// abuser, may use the same browser.
+function saveDraft({ step, values }) {
   try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft))
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ step, values: { ...values, description: '' } }))
   } catch {
     // Private mode or a full storage quota: the report still works in memory.
   }
@@ -209,11 +212,11 @@ async function submit() {
           <h1>Report not sent</h1>
           <p>
             The connection dropped or the server refused the report. Nothing was published,
-            and your answers are still saved on this device.
+            and your answers are still on this page.
           </p>
 
           <div className="draft-card">
-            <p className="field-label">Saved draft</p>
+            <p className="field-label">Your answers</p>
             <ul className="check-list">
               <li>{area ? area.name : 'Area not chosen'}</li>
               <li>{category ? category.title : 'Incident type not chosen'}</li>
@@ -514,7 +517,7 @@ async function submit() {
           </div>
 
           <p className="privacy-note" style={{ marginTop: 22 }}>
-            No account, no IP logging. A draft is kept only in this browser.
+            No account, no IP logging. Until you send, your choices are kept in this browser, but the description is not.
           </p>
         </div>
 

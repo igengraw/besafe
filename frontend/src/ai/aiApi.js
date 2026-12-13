@@ -16,8 +16,8 @@ async function invokeAI(functionName, body) {
   return data
 }
 
-export function askBeSafe(message, language = 'en') {
-  return invokeAI('ai-assistant', { message, language })
+export function askBeSafe(message, language = 'en', history = []) {
+  return invokeAI('ai-assistant', { message, language, history })
 }
 
 export function improveReportDescription(description, language = 'en') {

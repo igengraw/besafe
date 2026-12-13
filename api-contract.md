@@ -1,3 +1,5 @@
+> **Outdated.** The current contract is [docs/api-contract.md](docs/api-contract.md).
+
 # API contract: frontend and backend
 
 The frontend talks to the backend only through `frontend/src/api/`.
