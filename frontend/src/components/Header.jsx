@@ -23,8 +23,7 @@ export default function Header({ path }) {
     <header className="site-header">
       <div className="header-inner">
         <a className="brand" href="#/" aria-label="Besafe home">
-          <Logo size={34} />
-          <span>Besafe</span>
+          <Logo height={42} />
         </a>
 
         <nav className="main-nav" aria-label="Main">

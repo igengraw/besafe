@@ -1,10 +1,11 @@
 import LanguageAccessibility from '../components/LanguageAccessibility'
+import Logo from '../components/Logo'
 ﻿export default function DangerPage() {
   return (
     <section className="danger-page">
       <div className="danger-top">
+        <a className="danger-brand" href="#/" aria-label="Besafe home"><Logo height={38} onDark /></a>
         <LanguageAccessibility />
-        <a className="danger-brand" href="#/">BeSafe</a>
       </div>
 
       <div className="danger-inner">

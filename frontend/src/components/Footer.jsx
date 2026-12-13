@@ -5,8 +5,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="shell footer-inner">
         <div className="footer-brand">
-          <Logo size={26} />
-          <span>Besafe</span>
+          <Logo height={36} onDark />
         </div>
 
         <nav className="footer-links" aria-label="Secondary">
