@@ -7,7 +7,6 @@ Found while reading the code on 13 December 2026. When you fix an issue, remove 
 | Issue | Consequence | What to do |
 |---|---|---|
 | The form promises a "100–300 metres" shift inside the district and says the point can "never" be traced | The database shifts by 200–300 m, and the point can land in a neighbouring district. The promise is inaccurate | Correct the text in `ReportPage.jsx` and the translations |
-| The site promises that moderators remove personal data | The dashboard has no editing, only approval and rejection | Add editing or change the text |
 | The chat has no rate limit | Anyone can use up the Groq quota | Add a limit or a captcha |
 
 ## Bugs
@@ -21,15 +20,15 @@ Found while reading the code on 13 December 2026. When you fix an issue, remove 
 | `ReportPage.jsx` | The language is always saved as `en` |
 | `ReportPage.jsx` | The form does not ask about context, so new reports do not appear in the "By context" chart |
 | `ai-moderator-copilot` | The description is not sent to the AI, so `privacy_flags` do not reflect the text. The answer is always in English |
-| `ModeratorDashboard.jsx` | "Approved" and "Rejected" are counted from the last 50 decisions, not from all time |
+| `ModeratorDashboard.jsx` | "Approved" and "Rejected" are counted from the last 50 log entries, including text edits, not from all time |
 | `Header.jsx` | Quick exit is only on the Help page and replaces a single history entry: the Back button may return to the site |
 
 ## Not in the project
 
 - team management in the interface, apart from invitations;
-- undoing a decision or editing a report;
+- undoing a decision or editing a report after it;
 - a verified list of support organisations: the success page promises "helplines, centres and legal aid", but `#/get-help` has only 112, 102 and general advice;
-- automated tests, apart from `redact.test.ts`, and CI;
+- automated tests, apart from those in `functions/_shared`, and CI;
 - a retention period for reports and AI analyses;
 - real district boundaries.
 

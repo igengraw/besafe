@@ -62,6 +62,7 @@ besafe/
     migrations/                SQL migrations
     functions/
       _shared/redact.ts        hides contacts and addresses, with tests
+      _shared/mask.ts          replaces personal data with █████, with tests
       submit-report/           accepts reports
       ai-assistant/            public AI
       ai-moderator-copilot/    AI for moderators

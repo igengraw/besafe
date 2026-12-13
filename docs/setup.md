@@ -43,7 +43,8 @@ Apply the files in `supabase/migrations/` in name order using the SQL Editor:
 3. `20260103000000_captcha_close_insert.sql`: closes direct inserts;
 4. `20261203000000_moderator_workflow.sql`: moderators;
 5. `20261214000000_ai_foundation.sql`: AI analysis results;
-6. `20261215000000_protect_descriptions.sql`: hides descriptions from the public.
+6. `20261215000000_protect_descriptions.sql`: hides descriptions from the public;
+7. `20261216000000_edit_descriptions.sql`: lets moderators edit descriptions.
 
 If you are updating a live site, apply the third file **after** deploying `submit-report`. Otherwise sending reports will break for a while.
 
@@ -119,7 +120,7 @@ For development, Cloudflare provides test keys that always pass: site key `1x000
 
 ```bash
 cd frontend && npm run lint && npm run build && cd ..
-node --test supabase/functions/_shared/redact.test.ts
+node --test "supabase/functions/_shared/*.test.ts"
 ```
 
 The TypeScript tests need Node.js 22.18 or later. The project has no other automated tests, so check these by hand:

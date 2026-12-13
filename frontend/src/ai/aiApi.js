@@ -32,6 +32,11 @@ export function analyzeReport(reportId) {
   return invokeAI('ai-moderator-copilot', { action: 'analyze', reportId })
 }
 
+// Suggests a description with personal data masked. Nothing is saved.
+export function maskPersonalData(reportId) {
+  return invokeAI('ai-moderator-copilot', { action: 'mask', reportId })
+}
+
 export function askModeratorCopilot(question, language = 'en') {
   return invokeAI('ai-moderator-copilot', { action: 'insights', question, language })
 }

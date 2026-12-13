@@ -62,6 +62,7 @@ besafe/
     migrations/                SQL-миграции
     functions/
       _shared/redact.ts        скрытие контактов и адресов, с тестами
+      _shared/mask.ts          замена личных данных на █████, с тестами
       submit-report/           приём сообщений
       ai-assistant/            публичный ИИ
       ai-moderator-copilot/    ИИ для модераторов

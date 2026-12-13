@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import LanguageAccessibility from '../components/LanguageAccessibility'
 import Logo from '../components/Logo'
+import ReportDescriptionEditor from '../components/ReportDescriptionEditor'
 import ReportAIAnalysis from '../ai/ReportAIAnalysis'
 import ModeratorAssistant from '../ai/ModeratorAssistant'
 import { getModeratorRole, signOut, createModeratorInvite } from '../api/auth'
@@ -22,7 +23,7 @@ const CATEGORY_NAMES = {
   harassment:{en:'Harassment',ru:'Домогательства',kk:'Қудалау'}, stalking:{en:'Stalking',ru:'Преследование',kk:'Қудалау'}, physical:{en:'Unwanted physical contact',ru:'Нежелательный физический контакт',kk:'Қалаусыз физикалық жанасу'}, threat:{en:'Threats',ru:'Угрозы',kk:'Қоқан-лоқы'}, emotional:{en:'Emotional pressure',ru:'Эмоциональное давление',kk:'Психологиялық қысым'}, drink_spiking:{en:'Drink spiking',ru:'Подмешивание веществ в напиток',kk:'Сусынға зат қосу'}, sexual_violence:{en:'Sexual violence',ru:'Сексуальное насилие',kk:'Жыныстық зорлық'}, unsafe:{en:'Online safety',ru:'Онлайн-безопасность',kk:'Онлайн қауіпсіздік'}, other:{en:'Other',ru:'Другое',kk:'Басқа'}
 }
 const VALUE_NAMES = {
-  morning:{en:'Morning',ru:'Утро',kk:'Таңертең'}, daytime:{en:'Daytime',ru:'День',kk:'Күндіз'}, afternoon:{en:'Afternoon',ru:'День',kk:'Түстен кейін'}, evening:{en:'Evening',ru:'Вечер',kk:'Кешке'}, night:{en:'Night',ru:'Ночь',kk:'Түнде'}, stranger:{en:'Stranger',ru:'Незнакомец',kk:'Бейтаныс адам'}, acquaintance:{en:'Acquaintance',ru:'Знакомый',kk:'Таныс адам'}, known:{en:'Known person',ru:'Знакомый человек',kk:'Таныс адам'}, unknown:{en:'Unknown',ru:'Неизвестно',kk:'Белгісіз'}, public_space:{en:'Public space',ru:'Общественное место',kk:'Қоғамдық орын'}, transport:{en:'Transport',ru:'Транспорт',kk:'Көлік'}, workplace:{en:'Workplace',ru:'Рабочее место',kk:'Жұмыс орны'}, school_university:{en:'School / university',ru:'Школа / университет',kk:'Мектеп / университет'}, leisure_nightlife:{en:'Leisure / nightlife',ru:'Досуг / ночная жизнь',kk:'Демалыс / түнгі өмір'}, online:{en:'Online',ru:'Онлайн',kk:'Онлайн'}, relationship:{en:'Relationship',ru:'Отношения',kk:'Қарым-қатынас'}, none:{en:'None',ru:'Не указано',kk:'Көрсетілмеген'}, not_sure:{en:'Not sure',ru:'Не уверена / не уверен',kk:'Нақты білмеймін'}, approved:{en:'Approved',ru:'Одобрено',kk:'Мақұлданды'}, rejected:{en:'Rejected',ru:'Отклонено',kk:'Қабылданбады'}
+  morning:{en:'Morning',ru:'Утро',kk:'Таңертең'}, daytime:{en:'Daytime',ru:'День',kk:'Күндіз'}, afternoon:{en:'Afternoon',ru:'День',kk:'Түстен кейін'}, evening:{en:'Evening',ru:'Вечер',kk:'Кешке'}, night:{en:'Night',ru:'Ночь',kk:'Түнде'}, stranger:{en:'Stranger',ru:'Незнакомец',kk:'Бейтаныс адам'}, acquaintance:{en:'Acquaintance',ru:'Знакомый',kk:'Таныс адам'}, known:{en:'Known person',ru:'Знакомый человек',kk:'Таныс адам'}, unknown:{en:'Unknown',ru:'Неизвестно',kk:'Белгісіз'}, public_space:{en:'Public space',ru:'Общественное место',kk:'Қоғамдық орын'}, transport:{en:'Transport',ru:'Транспорт',kk:'Көлік'}, workplace:{en:'Workplace',ru:'Рабочее место',kk:'Жұмыс орны'}, school_university:{en:'School / university',ru:'Школа / университет',kk:'Мектеп / университет'}, leisure_nightlife:{en:'Leisure / nightlife',ru:'Досуг / ночная жизнь',kk:'Демалыс / түнгі өмір'}, online:{en:'Online',ru:'Онлайн',kk:'Онлайн'}, relationship:{en:'Relationship',ru:'Отношения',kk:'Қарым-қатынас'}, none:{en:'None',ru:'Не указано',kk:'Көрсетілмеген'}, not_sure:{en:'Not sure',ru:'Не уверена / не уверен',kk:'Нақты білмеймін'}, approved:{en:'Approved',ru:'Одобрено',kk:'Мақұлданды'}, rejected:{en:'Rejected',ru:'Отклонено',kk:'Қабылданбады'}, edited:{en:'Text edited',ru:'Текст изменён',kk:'Мәтін өңделді'}
 }
 function locale() { const l = document.documentElement.lang || 'en'; return l.startsWith('ru') ? 'ru' : l.startsWith('kk') ? 'kk' : 'en' }
 function human(value, lang) { if (!value) return lang==='ru'?'Не указано':lang==='kk'?'Көрсетілмеген':'Not specified'; const key=String(value).toLowerCase().replaceAll(' ','_'); return VALUE_NAMES[key]?.[lang] || String(value).replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()) }
@@ -39,7 +40,8 @@ function QueueItem({report,selected,onSelect,lang,t}) {
   </button>
 }
 
-function ReportDetail({report,onDecision,lang,t}) {
+function ReportDetail({report,onDecision,onEdited,lang,t}) {
+  const [editing,setEditing]=useState(false)
   const [reason,setReason]=useState('')
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
@@ -60,7 +62,7 @@ function ReportDetail({report,onDecision,lang,t}) {
       <span className="mw-pending-pill">{t.pendingStatus}</span>
     </div>
     <div className="mw-detail-id"><span>{t.reportId}</span><code>{String(report.id).slice(0,12)}</code><time>{date(report.created_day||report.incident_date,lang)}</time></div>
-    <div className="mw-detail-description"><p>{report.description||t.noDescription}</p></div>
+    <ReportDescriptionEditor report={report} language={lang} onSaved={onEdited} onEditingChange={setEditing} />
     <ReportAIAnalysis report={report} language={lang} />
     <div className="mw-detail-facts">
       <div><span>{t.incidentDate}</span><strong>{date(report.incident_date,lang)}</strong></div>
@@ -71,7 +73,7 @@ function ReportDetail({report,onDecision,lang,t}) {
     <div className="mw-review-guidance"><span>✧</span><div><strong>{lang==='ru'?'Перед публикацией':lang==='kk'?'Жарияламас бұрын':'Before publication'}</strong><p>{t.privacyTip}</p></div></div>
     <label className="mw-reason-label">{t.rejectionReason}<textarea value={reason} onChange={e=>setReason(e.target.value)} maxLength={1000} placeholder={t.reasonPlaceholder}/></label>
     {error&&<p className="moderator-message is-error" role="alert">{error}</p>}
-    <div className="mw-detail-actions"><button className="mw-btn mw-btn-danger" onClick={()=>decide('rejected')} disabled={busy||!reason.trim()}>{busy?'…':t.reject}</button><button className="mw-btn mw-btn-primary" onClick={()=>decide('approved')} disabled={busy}>{busy?'…':t.approve}</button></div>
+    <div className="mw-detail-actions"><button className="mw-btn mw-btn-danger" onClick={()=>decide('rejected')} disabled={busy||editing||!reason.trim()}>{busy?'…':t.reject}</button><button className="mw-btn mw-btn-primary" onClick={()=>decide('approved')} disabled={busy||editing}>{busy?'…':t.approve}</button></div>
   </article>
 }
 
@@ -86,12 +88,13 @@ export default function ModeratorDashboard() {
   async function loadData(showRefresh=false) { if(showRefresh)setRefreshing(true);setError('');try{const [pending,logs]=await Promise.all([getPendingReports(),getModerationHistory()]);setReports(pending);setHistory(logs);if(showRefresh)setMessage(t.updated)}catch(e){setError(e.message||t.errorLoad)}finally{setLoading(false);setRefreshing(false)} }
   useEffect(()=>{let active=true;(async()=>{try{const currentRole=await getModeratorRole();if(!active)return;if(!currentRole){setAccess('denied');setLoading(false);return}setRole(currentRole);setAccess('granted');await loadData()}catch(e){if(active){setError(e.message||t.errorLoad);setLoading(false)}}})();return()=>{active=false}},[])
   async function handleDecision(id,action,reason){await moderateReport(id,action,reason);setReports(cur=>cur.filter(r=>r.id!==id));setMessage(action==='approved'?t.approveSuccess:t.rejectSuccess);await loadData()}
+  function handleEdited(id,description){setReports(cur=>cur.map(r=>r.id===id?{...r,description}:r));getModerationHistory().then(setHistory).catch(()=>{})}
   async function createInvite(){setInviteLoading(true);setError('');setMessage('');try{const result=await createModeratorInvite();if(!result?.ok||!result?.invitationCode)throw new Error(t.inviteError);setCreatedInvite({code:result.invitationCode,expiresAt:result.expiresAt});setMessage(t.inviteSuccess)}catch(e){setError(e.message||t.inviteError)}finally{setInviteLoading(false)}}
   async function copyInvite(){if(!createdInvite?.code)return;try{await navigator.clipboard.writeText(createdInvite.code);setMessage(t.copied)}catch{setMessage(t.copiedManual)}}
   async function logout(){try{await signOut();window.location.hash='/moderator/login'}catch(e){setError(e.message)}}
   const filtered=useMemo(()=>reports.filter(r=>{const q=search.toLowerCase();const matches=!q||[r.description,r.category,r.context,r.who].some(v=>String(v||'').toLowerCase().includes(q));return matches&&(categoryFilter==='all'||r.category===categoryFilter)}).sort((a,b)=>{const av=new Date(a.created_day||a.incident_date||0).getTime();const bv=new Date(b.created_day||b.incident_date||0).getTime();return sort==='oldest'?av-bv:bv-av}),[reports,search,categoryFilter,sort])
   const selectedReport=filtered.find(r=>r.id===selectedReportId)||filtered[0]||null
-  const approved=history.filter(x=>x.action==='approved').length;const rejected=history.filter(x=>x.action==='rejected').length
+  const approved=history.filter(x=>x.action==='approved').length;const rejected=history.filter(x=>x.action==='rejected').length;const decisions=approved+rejected
   const categories=groupCounts(reports,'category',lang,true);const times=groupCounts(reports,'time_of_day',lang);const contexts=groupCounts(reports,'context',lang)
   if(access==='checking'||loading)return <div className="mw-loading"><div className="mw-spinner"/><p>{t.loading}</p></div>
   if(access==='denied')return <div className="mw-denied"><h1>{t.denied}</h1><p>{t.deniedText}</p><a className="mw-btn mw-btn-primary" href="#/moderator/login">{t.backLogin}</a></div>
@@ -134,8 +137,8 @@ export default function ModeratorDashboard() {
 </div>
 
       {error&&<div className="mw-alert error" role="alert">{error}</div>}{message&&<div className="mw-alert success" role="status">{message}</div>}
-      {section==='overview'&&<><div className="mw-kpi-grid"><button className="mw-kpi" onClick={()=>setSection('queue')}><span>{t.pending}</span><strong>{reports.length}</strong><small>{t.totalPending} ↗</small></button><button className="mw-kpi" onClick={()=>setSection('activity')}><span>{t.decisions}</span><strong>{history.length}</strong><small>{t.recent} ↗</small></button><div className="mw-kpi"><span>{t.approved}</span><strong>{approved}</strong><small>{lang==='ru'?'По журналу решений':lang==='kk'?'Шешімдер журналы бойынша':'From decision log'}</small></div><div className="mw-kpi"><span>{t.rejected}</span><strong>{rejected}</strong><small>{lang==='ru'?'По журналу решений':lang==='kk'?'Шешімдер журналы бойынша':'From decision log'}</small></div></div><div className="mw-overview-grid"><BarChart title={t.categoryChart} items={categories} empty={t.noChart}/><BarChart title={t.timeChart} items={times} empty={t.noChart}/></div><div className="mw-bottom-grid"><section className="mw-panel mw-guidance"><h2>{lang==='ru'?'Контрольный список проверки':lang==='kk'?'Тексеру тізімі':'Review checklist'}</h2><div className="mw-check-row"><span>✓</span><p>{t.reviewTip}</p></div><div className="mw-check-row"><span>✓</span><p>{t.privacyTip}</p></div><button className="mw-text-link" onClick={()=>setSection('queue')}>{t.queue} →</button></section><section className="mw-panel"><div className="mw-panel-heading"><h2>{t.latestActivity}</h2><button className="mw-text-link" onClick={()=>setSection('activity')}>{t.activity} →</button></div>{history.slice(0,4).length?history.slice(0,4).map(item=><div className="mw-activity-row" key={item.id}><span className={item.action==='approved'?'approved':'rejected'}>{item.action==='approved'?'✓':'×'}</span><div><strong>{human(item.action,lang)}</strong><small>{t.reportId}: {item.report_id}</small></div><time>{date(item.created_at,lang,true)}</time></div>):<p className="mw-muted">{t.noHistory}</p>}</section></div></>}
-      {section==='queue'&&<section className="mw-panel mw-queue-panel"><div className="mw-panel-heading"><div><h2>{t.queueTitle}</h2><p>{t.reviewTip}</p></div><span className="mw-count-pill">{filtered.length} / {reports.length}</span></div><div className="mw-toolbar"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t.search} aria-label={t.search}/><select value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)} aria-label={t.filter}><option value="all">{t.allCategories}</option>{[...new Set(reports.map(r=>r.category).filter(Boolean))].map(c=><option key={c} value={c}>{category(c,lang)}</option>)}</select><select value={sort} onChange={e=>setSort(e.target.value)} aria-label={t.sort}><option value="oldest">{t.oldest}</option><option value="newest">{t.newest}</option></select></div>{filtered.length?<div className="mw-review-workbench"><div className="mw-queue-list" aria-label={t.queueTitle}>{filtered.map(report=><QueueItem key={report.id} report={report} selected={selectedReport?.id===report.id} onSelect={()=>setSelectedReportId(report.id)} lang={lang} t={t}/>)}</div><ReportDetail key={selectedReport?.id||'empty'} report={selectedReport} onDecision={handleDecision} lang={lang} t={t}/></div>:<div className="mw-empty-state"><span>✓</span><h3>{search||categoryFilter!=='all'?t.noMatches:t.empty}</h3><p>{t.emptyText}</p></div>}</section>}
+      {section==='overview'&&<><div className="mw-kpi-grid"><button className="mw-kpi" onClick={()=>setSection('queue')}><span>{t.pending}</span><strong>{reports.length}</strong><small>{t.totalPending} ↗</small></button><button className="mw-kpi" onClick={()=>setSection('activity')}><span>{t.decisions}</span><strong>{decisions}</strong><small>{t.recent} ↗</small></button><div className="mw-kpi"><span>{t.approved}</span><strong>{approved}</strong><small>{lang==='ru'?'По журналу решений':lang==='kk'?'Шешімдер журналы бойынша':'From decision log'}</small></div><div className="mw-kpi"><span>{t.rejected}</span><strong>{rejected}</strong><small>{lang==='ru'?'По журналу решений':lang==='kk'?'Шешімдер журналы бойынша':'From decision log'}</small></div></div><div className="mw-overview-grid"><BarChart title={t.categoryChart} items={categories} empty={t.noChart}/><BarChart title={t.timeChart} items={times} empty={t.noChart}/></div><div className="mw-bottom-grid"><section className="mw-panel mw-guidance"><h2>{lang==='ru'?'Контрольный список проверки':lang==='kk'?'Тексеру тізімі':'Review checklist'}</h2><div className="mw-check-row"><span>✓</span><p>{t.reviewTip}</p></div><div className="mw-check-row"><span>✓</span><p>{t.privacyTip}</p></div><button className="mw-text-link" onClick={()=>setSection('queue')}>{t.queue} →</button></section><section className="mw-panel"><div className="mw-panel-heading"><h2>{t.latestActivity}</h2><button className="mw-text-link" onClick={()=>setSection('activity')}>{t.activity} →</button></div>{history.slice(0,4).length?history.slice(0,4).map(item=><div className="mw-activity-row" key={item.id}><span className={item.action==='approved'?'approved':'rejected'}>{item.action==='approved'?'✓':'×'}</span><div><strong>{human(item.action,lang)}</strong><small>{t.reportId}: {item.report_id}</small></div><time>{date(item.created_at,lang,true)}</time></div>):<p className="mw-muted">{t.noHistory}</p>}</section></div></>}
+      {section==='queue'&&<section className="mw-panel mw-queue-panel"><div className="mw-panel-heading"><div><h2>{t.queueTitle}</h2><p>{t.reviewTip}</p></div><span className="mw-count-pill">{filtered.length} / {reports.length}</span></div><div className="mw-toolbar"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t.search} aria-label={t.search}/><select value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)} aria-label={t.filter}><option value="all">{t.allCategories}</option>{[...new Set(reports.map(r=>r.category).filter(Boolean))].map(c=><option key={c} value={c}>{category(c,lang)}</option>)}</select><select value={sort} onChange={e=>setSort(e.target.value)} aria-label={t.sort}><option value="oldest">{t.oldest}</option><option value="newest">{t.newest}</option></select></div>{filtered.length?<div className="mw-review-workbench"><div className="mw-queue-list" aria-label={t.queueTitle}>{filtered.map(report=><QueueItem key={report.id} report={report} selected={selectedReport?.id===report.id} onSelect={()=>setSelectedReportId(report.id)} lang={lang} t={t}/>)}</div><ReportDetail key={selectedReport?.id||'empty'} report={selectedReport} onDecision={handleDecision} onEdited={handleEdited} lang={lang} t={t}/></div>:<div className="mw-empty-state"><span>✓</span><h3>{search||categoryFilter!=='all'?t.noMatches:t.empty}</h3><p>{t.emptyText}</p></div>}</section>}
       
       {section === 'analytics' && (
         <>
@@ -154,7 +157,7 @@ export default function ModeratorDashboard() {
             </div>
             <div className="mw-kpi">
               <span>{t.decisions}</span>
-              <strong>{history.length}</strong>
+              <strong>{decisions}</strong>
             </div>
           </div>
 
@@ -166,17 +169,17 @@ export default function ModeratorDashboard() {
             <section className="mw-chart-card">
               <h3>{t.decisionChart}</h3>
 
-              {history.length ? (
+              {decisions ? (
                 <>
                   <div className="mw-decision-meter">
                     <div
                       style={{
-                        width: `${approved / history.length * 100}%`
+                        width: `${approved / decisions * 100}%`
                       }}
                     />
                     <div
                       style={{
-                        width: `${rejected / history.length * 100}%`
+                        width: `${rejected / decisions * 100}%`
                       }}
                     />
                   </div>

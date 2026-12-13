@@ -1008,6 +1008,7 @@ Object.assign(KK, {
 
 
 Object.assign(RU, {
+  'Moderator login':'Вход для модераторов',
   'Comments, shouting, unwanted attention':'Комментарии, крики, нежелательное внимание',
   'On foot, by car or online':'Пешком, на машине или онлайн',
   'Touching, blocking, physical force':'Прикосновения, блокирование пути, физическая сила',
@@ -1027,6 +1028,7 @@ Object.assign(RU, {
   'Threat':'Угрозы','Known':'Знакомый человек','Unknown':'Незнакомый человек'
 });
 Object.assign(KK, {
+  'Moderator login':'Модераторларға кіру',
   'Comments, shouting, unwanted attention':'Жағымсыз пікірлер, айқайлау, мазалау',
   'On foot, by car or online':'Жаяу, көлікпен немесе интернетте',
   'Touching, blocking, physical force':'Жанасу, жолды бөгеу, физикалық күш қолдану',

@@ -22,6 +22,7 @@ erDiagram
 | `20261203000000_moderator_workflow.sql` | moderators, log, invitations | applied |
 | `20261214000000_ai_foundation.sql` | AI analyses | applied |
 | `20261215000000_protect_descriptions.sql` | hides descriptions from the public | applied |
+| `20261216000000_edit_descriptions.sql` | lets moderators edit descriptions | applied |
 
 The original base migration was never committed to Git. The current file was rebuilt from the structure of the live database. It is for new databases only and stops with an error if `reports` already exists.
 
@@ -61,7 +62,7 @@ The allowed codes are listed in the [API contract](api-contract.md#allowed-value
 
 ### `moderation_log`
 
-`report_id`, `moderator_id`, `action` (`approved` or `rejected`), `reason`, `created_at`. While a log entry exists, the related report and moderator account cannot be deleted.
+`report_id`, `moderator_id`, `action` (`approved`, `rejected` or `edited`), `reason`, `created_at`. While a log entry exists, the related report and moderator account cannot be deleted.
 
 ### `moderator_invites`
 
@@ -115,6 +116,10 @@ The only way for a moderator to change a status. It checks that the caller is a 
 | Missing ID, invalid action, no rejection reason, or a reason over 1000 characters | `22023` |
 | Report not found | `P0002` |
 | A decision was already made | `55000` |
+
+### `edit_report_description(p_report_id, p_description)`
+
+Replaces the description of a `pending` report. Only moderators can call it, and the limit is 1000 characters. The log records that an edit was made (`edited`), but **the previous text is not kept anywhere**: otherwise the removed personal data would stay in the database. The error codes are the same as for `moderate_report`.
 
 ### `redeem_moderator_invite(p_code_hash, p_user_id)`
 

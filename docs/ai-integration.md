@@ -8,6 +8,7 @@ The model runs on [Groq](https://console.groq.com). The key is kept only on the 
 | Description help | everyone | 0.3 | `ai/ReportAIHelper.jsx`, `functions/ai-assistant` |
 | Report analysis | moderators | 0.1 | `ai/ReportAIAnalysis.jsx`, `functions/ai-moderator-copilot` |
 | Questions about the data | moderators | 0.1 | `ai/ModeratorAssistant.jsx`, `functions/ai-moderator-copilot` |
+| Hiding personal data in a report | moderators | 0.1 | `components/ReportDescriptionEditor.jsx`, `functions/ai-moderator-copilot` |
 
 ## Principles
 
@@ -47,9 +48,20 @@ The chat sends up to 10 previous messages along with the new one. The history is
 | Chat | The message and history, after contacts and addresses are hidden |
 | Description help | The description, after the same step |
 | Report analysis | The category and other codes, and the date. **The description is not sent** |
+| Hiding personal data | The report's description, after contacts and addresses are hidden. **Names are still in the text**: the AI has to see them to find them |
 | Questions about the data | Counts and the moderator's question, unchanged |
 
-This is why report analysis cannot find personal data in the text: it never sees that text. See [known issues](known-issues.md).
+Report analysis never sees the description, so it cannot find personal data in it. Use the separate "Hide personal data with AI" button for that.
+
+## Hiding personal data in a report
+
+1. The moderator selects "Hide personal data with AI".
+2. The server hides contacts and addresses using patterns, without AI.
+3. The AI returns a list of fragments to hide: names, accounts, workplaces and similar details. It does not rewrite the text, so it cannot change the person's words.
+4. The server replaces those fragments with █████ and ignores any that are not in the text.
+5. The moderator checks the result, corrects it and saves. Nothing changes before that.
+
+If the AI is unavailable, the moderator gets the result of step 2 and a warning. The rules for the AI are in `MASK_PROMPT` in `ai-moderator-copilot/index.ts`, and the replacement code is in `_shared/mask.ts`.
 
 ## Hiding personal data
 
@@ -60,10 +72,10 @@ Names, place names and addresses without a street word are not hidden, for examp
 If you find something it misses, add an example to `redact.test.ts` and run:
 
 ```bash
-node --test supabase/functions/_shared/redact.test.ts
+node --test "supabase/functions/_shared/*.test.ts"
 ```
 
-`ai-moderator-copilot` still uses its own old copy of `redact`, which does not understand Cyrillic. Only codes pass through it now, but it must be replaced with the shared version before descriptions are sent to the AI.
+Both AI functions use this shared version.
 
 ## Before public launch
 

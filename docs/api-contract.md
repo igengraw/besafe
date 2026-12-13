@@ -14,6 +14,8 @@ This file describes how the frontend talks to the server. When you change a requ
 | `getPendingReports()` | reads `reports` | moderator |
 | `moderateReport(id, action, reason)` | RPC `moderate_report` | moderator |
 | `getModerationHistory()` | reads the last 50 rows of `moderation_log` | moderator |
+| `updateReportDescription(id, description)` | RPC `edit_report_description` | moderator |
+| `maskPersonalData(reportId)` | `ai-moderator-copilot`, `mask` | moderator |
 | `analyzeReport(reportId)` | `ai-moderator-copilot`, `analyze` | moderator |
 | `askModeratorCopilot(question, language)` | `ai-moderator-copilot`, `insights` | moderator |
 | `getModeratorRole()` | reads `moderators` | signed-in user |
@@ -134,6 +136,14 @@ Requires the `Authorization: Bearer TOKEN` header. The function itself checks th
 ```
 
 `related_report_ids` is currently always empty. The analysis is in English.
+
+**Hiding personal data:** `{ "action": "mask", "reportId": "UUID" }`, for `pending` reports only. Nothing is saved: use `edit_report_description` to save the text.
+
+```json
+{ "ok": true, "masked": "█████ was waiting for me", "changed": true, "aiUsed": true }
+```
+
+`aiUsed: false` means the AI did not respond and only contacts and addresses were hidden.
 
 **Question about the data:** `{ "action": "insights", "question": "...", "language": "en" }`, with a question of up to 600 characters. Response: `{ "ok": true, "answer": "Markdown text" }`.
 

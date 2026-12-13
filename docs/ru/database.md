@@ -22,6 +22,7 @@ erDiagram
 | `20261203000000_moderator_workflow.sql` | Модераторы, журнал, приглашения | применена |
 | `20261214000000_ai_foundation.sql` | Анализ ИИ | применена |
 | `20261215000000_protect_descriptions.sql` | Скрывает описания от посетителей | применена |
+| `20261216000000_edit_descriptions.sql` | Разрешает модераторам править описание | применена |
 
 Исходная базовая миграция не попала в Git. Нынешний файл восстановлен по структуре рабочей базы. Он нужен только для новых баз и завершится ошибкой, если `reports` уже есть.
 
@@ -61,7 +62,7 @@ npx supabase db query --remote --read-only "select column_name, data_type from i
 
 ### `moderation_log` — журнал решений
 
-`report_id`, `moderator_id`, `action` (`approved` или `rejected`), `reason`, `created_at`. Пока есть запись в журнале, связанное сообщение и аккаунт модератора удалить нельзя.
+`report_id`, `moderator_id`, `action` (`approved`, `rejected` или `edited`), `reason`, `created_at`. Пока есть запись в журнале, связанное сообщение и аккаунт модератора удалить нельзя.
 
 ### `moderator_invites` — приглашения
 
@@ -115,6 +116,10 @@ npx supabase db query --remote --read-only "select column_name, data_type from i
 | Нет ID, неверное действие, нет причины отклонения, причина длиннее 1000 символов | `22023` |
 | Сообщение не найдено | `P0002` |
 | Решение уже принято | `55000` |
+
+### `edit_report_description(p_report_id, p_description)`
+
+Заменяет описание сообщения со статусом `pending`. Доступна только модераторам, предел — 1000 символов. В журнал попадает сам факт правки (`edited`), но **прежний текст нигде не сохраняется**: иначе удалённые личные данные остались бы в базе. Коды ошибок те же, что у `moderate_report`.
 
 ### `redeem_moderator_invite(p_code_hash, p_user_id)`
 

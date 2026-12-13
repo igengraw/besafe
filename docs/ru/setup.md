@@ -43,7 +43,8 @@ npm run dev
 3. `20260103000000_captcha_close_insert.sql` — закрывает прямую запись;
 4. `20261203000000_moderator_workflow.sql` — модераторы;
 5. `20261214000000_ai_foundation.sql` — результаты анализа ИИ;
-6. `20261215000000_protect_descriptions.sql` — скрывает описания от посетителей.
+6. `20261215000000_protect_descriptions.sql` — скрывает описания от посетителей;
+7. `20261216000000_edit_descriptions.sql` — разрешает модераторам править описание.
 
 Если обновляете уже работающий сайт, третий файл применяйте **после** деплоя `submit-report`. Иначе отправка сообщений временно сломается.
 
@@ -119,7 +120,7 @@ npx supabase functions serve --env-file supabase/functions/.env
 
 ```bash
 cd frontend && npm run lint && npm run build && cd ..
-node --test supabase/functions/_shared/redact.test.ts
+node --test "supabase/functions/_shared/*.test.ts"
 ```
 
 Для тестов на TypeScript нужен Node.js 22.18 или новее. Других автоматических тестов в проекте нет, поэтому проверьте вручную:

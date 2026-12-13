@@ -48,7 +48,20 @@ export async function moderateReport(reportId, action, reason = null) {
   return data
 }
 
-// Get the current moderator's decision history.
+// Replace the description of a pending report, to remove personal data.
+// The previous text is not kept.
+export async function updateReportDescription(reportId, description) {
+  const { data, error } = await supabase.rpc('edit_report_description', {
+    p_report_id: reportId,
+    p_description: description,
+  })
+
+  if (error) throw new Error(error.message)
+
+  return data
+}
+
+// Get the team's latest decisions and edits.
 export async function getModerationHistory() {
   const { data, error } = await supabase
     .from('moderation_log')

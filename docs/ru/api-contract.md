@@ -14,6 +14,8 @@
 | `getPendingReports()` | чтение `reports` | модератор |
 | `moderateReport(id, action, reason)` | RPC `moderate_report` | модератор |
 | `getModerationHistory()` | чтение `moderation_log`, последние 50 | модератор |
+| `updateReportDescription(id, description)` | RPC `edit_report_description` | модератор |
+| `maskPersonalData(reportId)` | `ai-moderator-copilot`, `mask` | модератор |
 | `analyzeReport(reportId)` | `ai-moderator-copilot`, `analyze` | модератор |
 | `askModeratorCopilot(question, language)` | `ai-moderator-copilot`, `insights` | модератор |
 | `getModeratorRole()` | чтение `moderators` | вошедший пользователь |
@@ -134,6 +136,14 @@
 ```
 
 `related_report_ids` сейчас всегда пустой. Анализ приходит на английском.
+
+**Скрытие личных данных:** `{ "action": "mask", "reportId": "UUID" }`, только для `pending`. Ничего не сохраняется: для сохранения есть `edit_report_description`.
+
+```json
+{ "ok": true, "masked": "█████ ждал меня", "changed": true, "aiUsed": true }
+```
+
+`aiUsed: false` означает, что ИИ не ответил и скрыты только контакты и адреса.
 
 **Вопрос по данным:** `{ "action": "insights", "question": "...", "language": "ru" }`, вопрос до 600 символов. Ответ: `{ "ok": true, "answer": "текст в Markdown" }`.
 

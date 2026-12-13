@@ -26,7 +26,7 @@ Even though the project does not store IP addresses, the services the browser co
 | Cloudflare Turnstile | last step of the form | Browser data for the captcha check |
 | CARTO or Esri | the map is open | Which part of the map is being viewed |
 | Google Fonts | any page | Font requests |
-| Groq | AI is used | Text after personal data is hidden, but not the user's IP: the request comes from the server |
+| Groq | AI is used | Text after contacts and addresses are hidden, but not the user's IP: the request comes from the server. When a moderator hides personal data with AI, Groq receives the report's description, **including names** |
 
 So "No IP logging" on the site is true of the project's database, but not of the whole infrastructure. Do not promise complete anonymity.
 

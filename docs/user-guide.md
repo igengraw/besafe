@@ -51,7 +51,7 @@ At the top of the page you can choose a language, enlarge the text, turn on high
 | Overview | How many reports are waiting, and recent decisions |
 | Review queue | Reviewing reports |
 | Analytics | Charts of pending reports and recent decisions |
-| Activity log | The whole team's last 50 decisions |
+| Activity log | The whole team's last 50 decisions and text edits |
 | AI Moderator Assistant | Questions about moderation data |
 | Team & access | Invitations, administrators only |
 
@@ -60,12 +60,13 @@ At the top of the page you can choose a language, enlarge the text, turn on high
 1. Read the whole report.
 2. Look for personal data: names, phone numbers, addresses, accounts, job titles, car numbers, distinctive features.
 3. Consider whether the place, time and details together could identify someone.
-4. Make a decision. **It cannot be undone in the dashboard.**
+4. If there is personal data, select **Hide personal data with AI** or **Edit text**. Check every line and save. The original text is not kept.
+5. Make a decision. **It cannot be undone in the dashboard**, and the text can no longer be edited after it.
 
 | Approve | Reject |
 |---|---|
-| It looks like a real experience and has no personal data | Spam or advertising |
-| There is no description, but the rest is filled in | It contains personal data: the text cannot be edited in the dashboard |
+| It looks like a real experience, and personal data is absent or hidden | Spam or advertising |
+| There is no description, but the rest is filled in | Hiding personal data would leave nothing meaningful |
 | The text is unclear but harmless | Threats or harassment aimed at a specific person |
 
 This table is a proposal, and the team should agree on the final rules. Unclear writing is not a reason to reject on its own: people under stress often write in a confused way.
@@ -74,7 +75,9 @@ The whole team can see the rejection reason. Do not copy personal data from the 
 
 ### AI suggestions
 
-The analysis is based on the category, time and other codes. **The AI does not see the description**, so a lack of warnings does not mean there is no personal data. Check the text yourself.
+**Hide personal data with AI** suggests a version with names, contacts and other details replaced with █████. The AI can miss things or hide too much, so always read the result. Change only what could identify someone, and do not rewrite the person's story.
+
+**Analyze this report** is based on the category, time and other codes. It does not see the description, so a lack of warnings does not mean there is no personal data.
 
 ### Looking after yourself
 

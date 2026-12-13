@@ -4148,3 +4148,9 @@ button.mw-kpi:hover { border-color:#d9a092; transform:translateY(-1px); }
 .location-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .location-chip { border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .location-pin span { display: block; width: 28px; height: 28px; background: var(--accent, #e8743b); border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+
+/* Moderator: editing a description to remove personal data. */
+.mw-editor-actions { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0 16px; }
+.mw-editor-note { margin:10px 0 0; color:var(--mw-muted); font-size:12.5px; line-height:1.5; }
+.mw-description-editor .mw-reason-label textarea { min-height:140px; }
+.mw-action-tag.edited { color:#6b5a2a; background:#fbf1d5; border-color:rgba(107,90,42,.14); }

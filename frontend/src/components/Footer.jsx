@@ -15,6 +15,7 @@ export default function Footer() {
           <a href="#/privacy">Privacy</a>
           <a href="#/get-help">Get help</a>
           <a href="#/stats">Statistics</a>
+          <a href="#/moderator/login">Moderator login</a>
         </nav>
 
         <p className="footer-note">
