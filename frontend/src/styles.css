@@ -856,7 +856,59 @@ ul {
 }
 
 .leaflet-tile-pane {
-  filter: grayscale(0.6) brightness(0.5) contrast(1.1) sepia(0.2) hue-rotate(115deg) saturate(0.5);
+  filter: var(--map-filter, none); /* set per theme in mapConfig.js */
+}
+
+.map-canvas.map-theme-grey,
+.map-theme-grey .leaflet-container {
+  background: #d3d4d2;
+}
+
+.map-theme-switch {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 600;
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffaf7;
+  box-shadow: 0 8px 28px rgba(25, 29, 24, 0.22);
+}
+
+.map-theme-switch button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-theme-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.map-theme-switch button:focus-visible {
+  outline: 3px solid #e7ae86;
+  outline-offset: 2px;
+}
+
+.location-map-wrap {
+  position: relative;
+}
+
+.location-map-wrap .map-theme-switch {
+  right: 10px;
+  left: auto;
+  top: 10px;
 }
 
 .report-heat {
@@ -2899,6 +2951,8 @@ html[data-reduced-motion="true"] .hero-caption-line { animation: none !important
     width: 100%;
   }
 
+  .map-canvas .map-theme-switch { right: 14px; left: auto; }
+
   .map-mobile-filter-trigger {
     position: absolute;
     z-index: 650;
@@ -4156,3 +4210,13 @@ button.mw-kpi:hover { border-color:#d9a092; transform:translateY(-1px); }
 .mw-editor-note { margin:10px 0 0; color:var(--mw-muted); font-size:12.5px; line-height:1.5; }
 .mw-description-editor .mw-reason-label textarea { min-height:140px; }
 .mw-action-tag.edited { color:#6b5a2a; background:#fbf1d5; border-color:rgba(107,90,42,.14); }
+
+/* Keep the zoom buttons, district card and AI chat button apart on the map page. */
+.map-canvas .leaflet-top.leaflet-right { top: auto; bottom: 84px; }
+@media (max-width: 1180px) {
+  .map-canvas .district-card { right: 66px; }
+}
+@media (max-width: 760px) {
+  .map-canvas .leaflet-top.leaflet-right { top: 62px; bottom: auto; }
+  .map-canvas .district-card { bottom: 24px; }
+}

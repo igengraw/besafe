@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { getApprovedReports } from '../api/reports'
-import { CENTER, TILE_URL, TILE_OPTIONS, DOT_STYLE, HEAT_STYLE, DISTRICT_STYLE } from '../mapConfig'
+import { CENTER, TILE_URLS, TILE_FILTERS, TILE_OPTIONS, DOT_STYLE, HEAT_STYLE, DISTRICT_STYLES } from '../mapConfig'
+import useMapTheme from '../useMapTheme'
+import MapThemeSwitch from '../components/MapThemeSwitch'
 import { DISTRICTS, nearestDistrict } from '../data/districts'
 import { CATEGORY_OPTIONS, TIME_OPTIONS } from '../options'
 import { categoryLabel, label } from '../labels'
@@ -37,7 +39,11 @@ export default function MapPage() {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [districtDetailsOpen, setDistrictDetailsOpen] = useState(false)
 
+  const [mapTheme, setMapTheme] = useMapTheme()
+  const startThemeRef = useRef(mapTheme)
+
   const containerRef = useRef(null)
+  const tileLayerRef = useRef(null)
   const mapRef = useRef(null)
   const reportLayerRef = useRef(null)
   const districtLayerRef = useRef(null)
@@ -85,8 +91,8 @@ export default function MapPage() {
 
   useEffect(() => {
     const map = L.map(containerRef.current, { zoomControl: false }).setView(CENTER, 11)
-    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map)
-    L.control.zoom({ position: 'bottomright' }).addTo(map)
+    tileLayerRef.current = L.tileLayer(TILE_URLS[startThemeRef.current], TILE_OPTIONS).addTo(map)
+    L.control.zoom({ position: 'topright' }).addTo(map)
 
     reportLayerRef.current = L.layerGroup().addTo(map)
     districtLayerRef.current = L.layerGroup().addTo(map)
@@ -95,10 +101,16 @@ export default function MapPage() {
     return () => {
       map.remove()
       mapRef.current = null
+      tileLayerRef.current = null
       reportLayerRef.current = null
       districtLayerRef.current = null
     }
   }, [])
+
+  // Switch tiles without resetting the map position
+  useEffect(() => {
+    tileLayerRef.current?.setUrl(TILE_URLS[mapTheme])
+  }, [mapTheme])
 
   useEffect(() => {
     const map = mapRef.current
@@ -130,7 +142,7 @@ export default function MapPage() {
     layer.clearLayers()
     if (!selected) return
 
-    L.circle(selected.district.center, DISTRICT_STYLE).addTo(layer)
+    L.circle(selected.district.center, DISTRICT_STYLES[mapTheme]).addTo(layer)
     L.marker(selected.district.center, {
       interactive: false,
       icon: L.divIcon({
@@ -139,7 +151,7 @@ export default function MapPage() {
         iconSize: [0, 0],
       }),
     }).addTo(layer)
-  }, [selected])
+  }, [selected, mapTheme])
 
   function clearFilters() {
     setCategory(null)
@@ -264,8 +276,12 @@ export default function MapPage() {
         </div>
       </aside>
 
-      <div className="map-canvas">
+      <div
+        className={`map-canvas map-theme-${mapTheme}`}
+        style={{ '--map-filter': TILE_FILTERS[mapTheme] }}
+      >
         <div ref={containerRef} className="leaflet-host" />
+        <MapThemeSwitch theme={mapTheme} onChange={setMapTheme} />
 
         {!loading && !error && selected && (
           <aside className={`district-card${districtDetailsOpen ? ' is-expanded' : ''}`}>

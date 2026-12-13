@@ -1,15 +1,10 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import * as mapConfig from '../mapConfig'
+import { TILE_URLS, TILE_FILTERS, TILE_OPTIONS } from '../mapConfig'
+import useMapTheme from '../useMapTheme'
+import MapThemeSwitch from './MapThemeSwitch'
 import { CITY_CENTER, DISTRICTS } from '../data/districts'
-
-// Uses the shared map style if mapConfig defines it, otherwise plain OpenStreetMap
-const TILE_URL = mapConfig.TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-const TILE_OPTIONS = mapConfig.TILE_OPTIONS ?? {
-  maxZoom: 19,
-  attribution: '&copy; OpenStreetMap contributors',
-}
 
 const PIN_ICON = L.divIcon({
   className: 'location-pin',
@@ -28,7 +23,10 @@ const PIN_ICON = L.divIcon({
 // The exact position is sent to the Edge Function over HTTPS and shifted by
 // 200-300 m in the database before saving. The original is never stored.
 export default function LocationPicker({ value, onChange }) {
+  const [mapTheme, setMapTheme] = useMapTheme()
+  const startThemeRef = useRef(mapTheme)
   const containerRef = useRef(null)
+  const tileLayerRef = useRef(null)
   const mapRef = useRef(null)
   const markerRef = useRef(null)
   const onChangeRef = useRef(onChange)
@@ -45,16 +43,22 @@ export default function LocationPicker({ value, onChange }) {
       start ? [start.lat, start.lng] : CITY_CENTER,
       start ? 14 : 12
     )
-    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map)
+    tileLayerRef.current = L.tileLayer(TILE_URLS[startThemeRef.current], TILE_OPTIONS).addTo(map)
     map.on('click', (e) => onChangeRef.current({ lat: e.latlng.lat, lng: e.latlng.lng }))
     mapRef.current = map
 
     return () => {
       map.remove()
       mapRef.current = null
+      tileLayerRef.current = null
       markerRef.current = null
     }
   }, [])
+
+  // Switch tiles without resetting the map position
+  useEffect(() => {
+    tileLayerRef.current?.setUrl(TILE_URLS[mapTheme])
+  }, [mapTheme])
 
   // Keep the pin in sync with the value
   useEffect(() => {
@@ -102,11 +106,17 @@ export default function LocationPicker({ value, onChange }) {
       </div>
 
       <div
-        ref={containerRef}
-        className="location-map"
-        role="application"
-        aria-label="Map. Click to place a pin, then drag the pin to adjust."
-      />
+        className={`location-map-wrap map-theme-${mapTheme}`}
+        style={{ '--map-filter': TILE_FILTERS[mapTheme] }}
+      >
+        <div
+          ref={containerRef}
+          className="location-map"
+          role="application"
+          aria-label="Map. Click to place a pin, then drag the pin to adjust."
+        />
+        <MapThemeSwitch theme={mapTheme} onChange={setMapTheme} />
+      </div>
 
       <p className="map-note" aria-live="polite">
         {value ? 'Pin placed. Drag it to adjust.' : 'No pin yet. Click the map to place one.'}

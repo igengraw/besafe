@@ -69,6 +69,7 @@ Good to know:
 
 Shared settings (centre, tiles, colours) are in `mapConfig.js`.
 
+- Visitors can switch between a grey map (default) and a dark one, on the map page and in the report form. The choice is kept in `localStorage` under `besafe:map-theme` (`useMapTheme.js`).
 - All approved reports are loaded, and filtering happens in the browser. The default is 6 months with the heatmap on.
 - The "heatmap" is made of translucent circles. It does not calculate density.
 - The district is chosen by the **nearest centre** in `data/districts.js`, not by real boundaries. Near a boundary, the district may be wrong.
