@@ -4141,3 +4141,10 @@ button.mw-kpi:hover { border-color:#d9a092; transform:translateY(-1px); }
   .mw-detail-actions { display:grid; grid-template-columns:1fr 1fr; }
   .mw-detail-actions .mw-btn { padding-inline:7px; font-size:11px; }
 }
+
+
+.location-picker { display: grid; gap: 12px; }
+.location-map { height: 360px; border-radius: 12px; overflow: hidden; }
+.location-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.location-chip { border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.location-pin span { display: block; width: 28px; height: 28px; background: var(--accent, #e8743b); border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 6px rgba(0,0,0,.4); }

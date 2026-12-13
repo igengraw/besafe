@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createReport } from '../api/reports'
-import { AREAS, DISTRICTS, areaById } from '../data/districts'
+import { areaById, nearestDistrict } from '../data/districts'
+import LocationPicker from '../components/LocationPicker'
 import { CATEGORY_OPTIONS, WHO_OPTIONS, TIME_OPTIONS, DAY_OPTIONS } from '../options'
 import TurnstileWidget from '../TurnstileWidget'
 import ReportAIHelper from '../ai/ReportAIHelper'
@@ -17,6 +18,8 @@ const STEPS = [
 
 const EMPTY = {
   area: '',
+  lat: null,
+  lng: null,
   category: '',
   time_of_day: '',
   day: 'today',
@@ -70,7 +73,7 @@ function saveDraft(draft) {
     // Private mode or a full storage quota: the report still works in memory.
   }
 }
-
+const roundCoord = (v) => (v == null ? null : Math.round(v * 100) / 100)
 export default function ReportPage({ initialArea }) {
   const [uiLanguage, setUiLanguage] = useState(() => document.documentElement.lang || 'en')
   useEffect(() => {
@@ -92,7 +95,9 @@ export default function ReportPage({ initialArea }) {
   const [captchaKey, setCaptchaKey] = useState(0)
 
   useEffect(() => {
-    if (status === 'wizard') saveDraft({ step, values })
+    if (status === 'wizard') {
+      saveDraft({ step, values: { ...values, lat: roundCoord(values.lat), lng: roundCoord(values.lng) } })
+}
   }, [step, values, status])
 
   const area = areaById(values.area)
@@ -163,8 +168,8 @@ async function submit() {
 
   try {
     await createReport({
-      lat: area.center[0],
-      lng: area.center[1],
+      lat: values.lat ?? area.center[0],
+      lng: values.lng ?? area.center[1],
       category: values.category,
       who: who?.value ?? null,
       context: null,
@@ -269,42 +274,12 @@ async function submit() {
                 exact address.
               </p>
               <div className="report-body">
-                <div className="area-picker">
-                  <div className="area-map" role="group" aria-label="Area map">
-                    {AREAS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className={values.area === item.id ? 'area-tile is-selected' : 'area-tile'}
-                        aria-pressed={values.area === item.id}
-                        onClick={() => update('area', item.id)}
-                      >
-                        {item.name}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="area-list" role="radiogroup" aria-label="Districts">
-                    {DISTRICTS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={values.area === item.id}
-                        className={
-                          values.area === item.id ? 'area-option is-selected' : 'area-option'
-                        }
-                        onClick={() => update('area', item.id)}
-                      >
-                        <span className="area-radio" aria-hidden="true" />
-                        <span>
-                          {item.name}
-                          <small>{item.note}</small>
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <LocationPicker
+                  value={values.lat != null ? { lat: values.lat, lng: values.lng } : null}
+                  onChange={(p) =>
+                    setValues((v) => ({ ...v, lat: p.lat, lng: p.lng, area: nearestDistrict(p.lat, p.lng).id }))
+                  }
+                />
 
                 <p className="info-strip">
                   The saved point is moved by 100–300 metres inside the district, so it can

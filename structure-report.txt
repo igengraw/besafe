@@ -1,0 +1,114 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261210101730
+Имя пользователя: DESKTOP-DLNT5J9\Dimash
+Запуск от имени пользователя: DESKTOP-DLNT5J9\Dimash
+Имя конфигурации: 
+Компьютер: DESKTOP-DLNT5J9 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\check-structure.ps1
+ИД процесса: 32176
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+== FRONTEND (React interface) (49 files) ==
+frontend\.env.local                                                          0,2 KB
+frontend\.gitignore                                                          0,2 KB
+frontend\.oxlintrc.json                                                      0,2 KB
+frontend\index.html                                                          0,3 KB
+frontend\package.json                                                        0,5 KB
+frontend\package-lock.json                                                  48,9 KB
+frontend\public\favicon.svg                                                  0,4 KB
+frontend\public\icons.svg                                                    4,9 KB
+frontend\README.md                                                             1 KB
+frontend\src\api\auth.js                                                     2,7 KB
+frontend\src\api\moderation.js                                               1,5 KB
+frontend\src\api\reports.js                                                  1,3 KB
+frontend\src\api\stats.js                                                    3,3 KB
+frontend\src\api\supabaseClient.js                                           0,2 KB
+frontend\src\App.jsx                                                         1,8 KB
+frontend\src\assets\hero.png                                                12,8 KB
+frontend\src\assets\react.svg                                                  4 KB
+frontend\src\assets\vite.svg                                                 8,5 KB
+frontend\src\BarList.jsx                                                       1 KB
+frontend\src\components\Footer.jsx                                           0,7 KB
+frontend\src\components\Header.jsx                                             2 KB
+frontend\src\components\Logo.jsx                                             0,6 KB
+frontend\src\data\districts.js                                               1,7 KB
+frontend\src\labels.js                                                         1 KB
+frontend\src\main.jsx                                                        0,2 KB
+frontend\src\mapConfig.js                                                    1,5 KB
+frontend\src\MapView.jsx                                                     1,4 KB
+frontend\src\options.js                                                      2,5 KB
+frontend\src\pages\AboutPage.jsx                                             1,9 KB
+frontend\src\pages\DangerPage.jsx                                              1 KB
+frontend\src\pages\GetHelpPage.jsx                                             2 KB
+frontend\src\pages\HelpPage.jsx                                              2,6 KB
+frontend\src\pages\HomePage.jsx                                              3,2 KB
+frontend\src\pages\HowItWorksPage.jsx                                          2 KB
+frontend\src\pages\MapPage.jsx                                               9,2 KB
+frontend\src\pages\ModeratorDashboard.jsx                                   12,2 KB
+frontend\src\pages\ModeratorLogin.jsx                                        4,2 KB
+frontend\src\pages\ModeratorRegister.jsx                                     5,6 KB
+frontend\src\pages\PrivacyPage.jsx                                           3,2 KB
+frontend\src\pages\ReportPage.jsx                                           20,7 KB
+frontend\src\pages\StatsPage.jsx                                             4,7 KB
+frontend\src\PickerMap.jsx                                                     2 KB
+frontend\src\ReportForm.jsx                                                  4,2 KB
+frontend\src\router.js                                                       0,8 KB
+frontend\src\StatsPage.jsx                                                   2,8 KB
+frontend\src\StatsSummary.jsx                                                1,1 KB
+frontend\src\styles.css                                                     39,5 KB
+frontend\src\TurnstileWidget.jsx                                             1,4 KB
+frontend\vite.config.js                                                      0,2 KB
+
+== BACKEND (supabase: database and Edge Functions) (10 files) ==
+supabase\.env.local                                                          0,1 KB
+supabase\.gitignore                                                          0,2 KB
+supabase\config.jsonc                                                       19,1 KB
+supabase\functions\.env.example                                              0,2 KB
+supabase\functions\create-moderator-invite\index.ts                          4,9 KB
+supabase\functions\redeem-moderator-invite\index.ts                            5 KB
+supabase\functions\submit-report\index.ts                                    4,4 KB
+supabase\migrations\20260101000001_stats.sql                                 3,2 KB
+supabase\migrations\20260103000000_captcha_close_insert.sql                  1,1 KB
+supabase\migrations\20261203000000_moderator_workflow.sql                    7,3 KB
+
+== DOCS (1 files) ==
+docs\api-contract.md                                                         3,1 KB
+
+== ROOT FILES (6 files) ==
+.gitignore
+api-contract.md
+check-structure.ps1
+package-lock.json
+qwe
+README.md
+
+== EXPECTED FILES ==
+MISSING  supabase\config.toml
+MISSING  supabase\seed.sql
+OK       supabase\functions\submit-report\index.ts
+OK       frontend\package.json
+OK       frontend\.env.local
+OK       frontend\src\api\reports.js
+OK       frontend\src\api\supabaseClient.js
+OK       frontend\src\TurnstileWidget.jsx
+OK       docs\api-contract.md
+OK       README.md
+Migrations found: 3 (expected 3 or more)
+
+== SUMMARY ==
+No misplaced files or secrets found.
+
+Report saved to structure-report.txt (paths only, safe to share; do not commit it).
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261210101731
+**********************
